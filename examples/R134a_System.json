@@ -1,0 +1,117 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "R134a · Single-stage cycle",
+  "fluid": "R134a",
+  "ref": "DEF",
+  "unit": "bar",
+  "states": [],
+  "conns": [],
+  "results": [],
+  "isobars": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "C1",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 100,
+        "y": 180,
+        "params": {
+          "eta_is": 0.8
+        },
+        "flip": false
+      },
+      {
+        "id": "C2",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 780,
+        "y": 180,
+        "params": {
+          "T_sat_C": 30,
+          "subcool_K": 3
+        },
+        "flip": false
+      },
+      {
+        "id": "C3",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 780,
+        "y": 500,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "C4",
+        "type": "evaporator",
+        "name": "Evaporator",
+        "x": 100,
+        "y": 500,
+        "params": {
+          "T_sat_C": -20,
+          "superheat_K": 5
+        },
+        "flip": true
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "C1",
+          "port": "out"
+        },
+        "to": {
+          "node": "C2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "C2",
+          "port": "out"
+        },
+        "to": {
+          "node": "C3",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "C3",
+          "port": "out"
+        },
+        "to": {
+          "node": "C4",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "C4",
+          "port": "out"
+        },
+        "to": {
+          "node": "C1",
+          "port": "in"
+        },
+        "params": {}
+      }
+    ]
+  },
+  "note": "System-first benchmark. Select Compile & solve to calculate. Steady flow · one refrigerant · no pressure losses. Evaporator saturation temperature = dew point; condenser = bubble point. Adiabatic compression; isenthalpic expansion. No mass flow specified: results are reported per kg of refrigerant."
+}

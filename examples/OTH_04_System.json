@@ -1,0 +1,189 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "OTH 04 — Two-stage series refrigeration",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "states": [],
+  "conns": [],
+  "results": [],
+  "isobars": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "C1",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 80,
+        "y": 100,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "C2",
+        "type": "intercooler",
+        "name": "Intercooler",
+        "x": 340,
+        "y": 100,
+        "params": {
+          "T_out_C": 26
+        },
+        "flip": false
+      },
+      {
+        "id": "C3",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 600,
+        "y": 100,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "C4",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 860,
+        "y": 100,
+        "params": {
+          "T_sat_C": 30,
+          "subcool_K": 0
+        },
+        "flip": false
+      },
+      {
+        "id": "C5",
+        "type": "subcooler",
+        "name": "Subcooler",
+        "x": 860,
+        "y": 480,
+        "params": {
+          "T_out_C": 26
+        },
+        "flip": true
+      },
+      {
+        "id": "C6",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 500,
+        "y": 480,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "C7",
+        "type": "evaporator",
+        "name": "Evaporator",
+        "x": 100,
+        "y": 480,
+        "params": {
+          "T_sat_C": -40,
+          "superheat_K": 0
+        },
+        "flip": true
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "C1",
+          "port": "out"
+        },
+        "to": {
+          "node": "C2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "C2",
+          "port": "out"
+        },
+        "to": {
+          "node": "C3",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "C3",
+          "port": "out"
+        },
+        "to": {
+          "node": "C4",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "C4",
+          "port": "out"
+        },
+        "to": {
+          "node": "C5",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L5",
+        "name": "S5",
+        "from": {
+          "node": "C5",
+          "port": "out"
+        },
+        "to": {
+          "node": "C6",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L6",
+        "name": "S6",
+        "from": {
+          "node": "C6",
+          "port": "out"
+        },
+        "to": {
+          "node": "C7",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L7",
+        "name": "S7",
+        "from": {
+          "node": "C7",
+          "port": "out"
+        },
+        "to": {
+          "node": "C1",
+          "port": "in"
+        },
+        "params": {}
+      }
+    ]
+  },
+  "note": "System-first benchmark. Select Compile & solve to calculate. Steady series mass flow · one refrigerant · zero pressure losses. Evaporation uses dew-point saturation; condensation uses bubble-point saturation. Compressor is adiabatic; valve is isenthalpic. Intermediate pressure uses geometric mean of low/high pressures (equal pressure ratio). Low pressure determined from saturation temperature. High pressure determined from saturation temperature. Mass flow unspecified: specific results per kg refrigerant."
+}

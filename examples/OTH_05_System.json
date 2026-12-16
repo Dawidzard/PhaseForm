@@ -1,0 +1,267 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "OTH 05 — Two-stage flash separator + mixer",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "states": [],
+  "conns": [],
+  "results": [],
+  "isobars": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "C1",
+        "type": "evaporator",
+        "name": "Evaporator",
+        "x": 60,
+        "y": 620,
+        "params": {
+          "T_sat_C": -40,
+          "superheat_K": 0
+        },
+        "flip": false
+      },
+      {
+        "id": "C2",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 340,
+        "y": 620,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "C3",
+        "type": "intercooler",
+        "name": "Intercooler",
+        "x": 620,
+        "y": 620,
+        "params": {
+          "T_out_C": 26
+        },
+        "flip": false
+      },
+      {
+        "id": "C4",
+        "type": "mixer",
+        "name": "Mixer",
+        "x": 900,
+        "y": 620,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "C5",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 900,
+        "y": 340,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "C6",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 620,
+        "y": 100,
+        "params": {
+          "T_sat_C": 30
+        },
+        "flip": true
+      },
+      {
+        "id": "C7",
+        "type": "subcooler",
+        "name": "Subcooler",
+        "x": 340,
+        "y": 100,
+        "params": {
+          "T_out_C": 26
+        },
+        "flip": true
+      },
+      {
+        "id": "C8",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 60,
+        "y": 100,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "C9",
+        "type": "separator",
+        "name": "Flash separator",
+        "x": 340,
+        "y": 340,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "C10",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 60,
+        "y": 340,
+        "params": {},
+        "flip": false
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "C1",
+          "port": "out"
+        },
+        "to": {
+          "node": "C2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "C2",
+          "port": "out"
+        },
+        "to": {
+          "node": "C3",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "C3",
+          "port": "out"
+        },
+        "to": {
+          "node": "C4",
+          "port": "in_1"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "C4",
+          "port": "out"
+        },
+        "to": {
+          "node": "C5",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L5",
+        "name": "S5",
+        "from": {
+          "node": "C5",
+          "port": "out"
+        },
+        "to": {
+          "node": "C6",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L6",
+        "name": "S6",
+        "from": {
+          "node": "C6",
+          "port": "out"
+        },
+        "to": {
+          "node": "C7",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L7",
+        "name": "S7",
+        "from": {
+          "node": "C7",
+          "port": "out"
+        },
+        "to": {
+          "node": "C8",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L8",
+        "name": "S8",
+        "from": {
+          "node": "C8",
+          "port": "out"
+        },
+        "to": {
+          "node": "C9",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L9",
+        "name": "S9",
+        "from": {
+          "node": "C9",
+          "port": "vapor"
+        },
+        "to": {
+          "node": "C4",
+          "port": "in_2"
+        },
+        "params": {}
+      },
+      {
+        "id": "L10",
+        "name": "S10",
+        "from": {
+          "node": "C9",
+          "port": "liquid"
+        },
+        "to": {
+          "node": "C10",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L11",
+        "name": "S11",
+        "from": {
+          "node": "C10",
+          "port": "out"
+        },
+        "to": {
+          "node": "C1",
+          "port": "in"
+        },
+        "params": {}
+      }
+    ]
+  },
+  "note": "System-first benchmark. Select Compile & solve to calculate. Steady flow · pure refrigerant · no pressure losses · adiabatic compressor, valves and flash vessel. Specific results and stream mass fractions use 1 kg through the high-stage compressor (not the evaporator). Flash separator: equilibrium quality resolves vapor/liquid split; adiabatic mixer conserves mass and enthalpy. Dashed branch paths represent accounting connections, not continuous single-stream thermodynamic processes. Intermediate pressure uses geometric mean of low and high pressures. Absolute flow unspecified; only normalized mass fractions and specific heat/work are calculated."
+}

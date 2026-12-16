@@ -1,0 +1,85 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "OTH 01 — Single-stage cycle",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-10",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "PS",
+      "a": "p3",
+      "b": "s1"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "TQ",
+      "a": "30",
+      "b": "0"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h3"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 2
+    },
+    {
+      "a": 2,
+      "b": 3
+    },
+    {
+      "a": 3,
+      "b": 4
+    },
+    {
+      "a": 4,
+      "b": 1
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "q0",
+      "expr": "h1-h4",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "w",
+      "expr": "h2-h1",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "qkd",
+      "expr": "h2-h3",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "COP",
+      "expr": "q0/w",
+      "unit": ""
+    },
+    {
+      "name": "T_out",
+      "expr": "t2",
+      "unit": "°C"
+    }
+  ]
+}

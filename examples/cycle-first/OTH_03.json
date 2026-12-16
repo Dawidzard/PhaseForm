@@ -1,0 +1,119 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "OTH 03 — Internal liquid-suction heat exchanger",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. State 2ref is the unconnected reference-cycle compressor outlet. Equal mass flow and adiabatic internal heat exchanger.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-10",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "PT",
+      "a": "p1",
+      "b": "30"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "PS",
+      "a": "p4",
+      "b": "s2"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "TQ",
+      "a": "30",
+      "b": "0"
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "pair": "PH",
+      "a": "p4",
+      "b": "h4-(h2-h1)"
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h5"
+    },
+    {
+      "id": 7,
+      "label": "2ref",
+      "pair": "PS",
+      "a": "p4",
+      "b": "s1"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 2
+    },
+    {
+      "a": 2,
+      "b": 3
+    },
+    {
+      "a": 3,
+      "b": 4
+    },
+    {
+      "a": 4,
+      "b": 5
+    },
+    {
+      "a": 5,
+      "b": 6
+    },
+    {
+      "a": 6,
+      "b": 1
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "q0",
+      "expr": "h1-h6",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "w",
+      "expr": "h3-h2",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "COP",
+      "expr": "q0/w",
+      "unit": ""
+    },
+    {
+      "name": "COP_ref",
+      "expr": "(h1-h4)/(h2ref-h1)",
+      "unit": ""
+    },
+    {
+      "name": "delta_COP",
+      "expr": "COP_ref-COP",
+      "unit": ""
+    },
+    {
+      "name": "drop_pct",
+      "expr": "100*delta_COP/COP_ref",
+      "unit": "%"
+    }
+  ]
+}

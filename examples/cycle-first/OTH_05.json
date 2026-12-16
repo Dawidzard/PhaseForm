@@ -1,0 +1,176 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "OTH 05 — Two-stage compression and throttling with separator and mixer",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. Basis: 1 kg/s in high-pressure stage. Mixer enthalpy from mass and energy conservation. Split and mix edges represent topology, not independent physical single-stream transformations.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-40",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "PS",
+      "a": "sqrt(p1*p7)",
+      "b": "s1"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "PT",
+      "a": "p2",
+      "b": "26"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "PQ",
+      "a": "p2",
+      "b": "1"
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "pair": "PH",
+      "a": "p2",
+      "b": "x9*h4+(1-x9)*h3"
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "pair": "PS",
+      "a": "p7",
+      "b": "s5"
+    },
+    {
+      "id": 7,
+      "label": "7",
+      "pair": "TQ",
+      "a": "30",
+      "b": "0"
+    },
+    {
+      "id": 8,
+      "label": "8",
+      "pair": "PT",
+      "a": "p7",
+      "b": "26"
+    },
+    {
+      "id": 9,
+      "label": "9",
+      "pair": "PH",
+      "a": "p2",
+      "b": "h8"
+    },
+    {
+      "id": 10,
+      "label": "10",
+      "pair": "PQ",
+      "a": "p2",
+      "b": "0"
+    },
+    {
+      "id": 11,
+      "label": "11",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h10"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 2
+    },
+    {
+      "a": 2,
+      "b": 3
+    },
+    {
+      "a": 3,
+      "b": 5
+    },
+    {
+      "a": 4,
+      "b": 5
+    },
+    {
+      "a": 5,
+      "b": 6
+    },
+    {
+      "a": 6,
+      "b": 7
+    },
+    {
+      "a": 7,
+      "b": 8
+    },
+    {
+      "a": 8,
+      "b": 9
+    },
+    {
+      "a": 9,
+      "b": 4
+    },
+    {
+      "a": 9,
+      "b": 10
+    },
+    {
+      "a": 10,
+      "b": 11
+    },
+    {
+      "a": 11,
+      "b": 1
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "a",
+      "expr": "1-x9",
+      "unit": "–"
+    },
+    {
+      "name": "q0",
+      "expr": "a*(h1-h11)",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "qkd",
+      "expr": "h6-h7",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "qph",
+      "expr": "h7-h8",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "w",
+      "expr": "a*(h2-h1)+(h6-h5)",
+      "unit": "kJ/kg"
+    },
+    {
+      "name": "COP",
+      "expr": "q0/w",
+      "unit": ""
+    },
+    {
+      "name": "T_out",
+      "expr": "t6",
+      "unit": "°C"
+    }
+  ]
+}

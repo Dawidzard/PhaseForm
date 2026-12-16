@@ -1,10 +1,16 @@
-# Phaseform 1.1.1
+# Phaseform 1.1.2
 
 See the [stabilization report](STABILIZATION.md) for the CoolProp WASM fix, results and limitations. Run `npm install` and `npm test` with Node 24 for the live and historical suites. The [R134a diagnostic project](examples/R134a_System.json) reproduces the single-stage test configuration.
 
 ## Run
 
 Open `index.html` with the adjacent `js/` and `css/` directories in place. The ordered classic scripts work directly from disk without a development server. Both source and standalone editions load CoolProp WASM 6.6.0 from a CDN.
+
+## System builder controls
+
+- Scroll over the canvas to zoom around the pointer. Drag empty space to pan or pinch with two fingers. Double-click empty space or use **Fit** to frame the system.
+- Select equipment and press **R** to turn clockwise or **Shift+R** to turn counterclockwise. The toolbar arrows do the same. Use **Flip ports** in the inspector to mirror the connections.
+- The symbol and ports rotate in 90° steps while text remains upright. Orientation is saved in the project and supports Undo/Redo. It has no effect on the thermodynamic model.
 
 ## Build and test
 

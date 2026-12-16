@@ -1,7 +1,7 @@
 {
   "app": "Ciklon",
   "format": 1,
-  "title": "OTH 02 — Single-stage with external subcooler",
+  "title": "OTH 02 · Single-stage + subcooler",
   "fluid": "R717",
   "ref": "IIR",
   "unit": "bar",

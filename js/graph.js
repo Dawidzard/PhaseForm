@@ -1,6 +1,6 @@
 'use strict';
 
-const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq, gLinkError, gNormalize, gValidate, gRectFree, gSlot, gPortY, gRouteAll, sbExampleProject } = (() => {
+const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq, gLinkError, gNormalize, gValidate, gRectFree, gSlot, gPortPosition, gRouteAll, SB_EXAMPLES, sbExampleProject } = (() => {
   /* Iteration 08: component graph data model. All pressures in kPa absolute. */
   const GD={
    compressor:{name:'Compressor',short:'CP',group:'Pressure',ins:['in'],outs:['out'],params:{eta_is:['Isentropic efficiency','–',0.000001,1],p_out_kPa:['Discharge pressure','kPa abs',0.000001,Infinity],W_kW:['Known shaft power','kW',0.000001,Infinity],V_m3h:['Theoretical suction volume','m³/h',0.000001,Infinity]},desc:'Vapor compression'},
@@ -41,7 +41,7 @@ const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq,
    const g=gBlank();if(!raw||!Array.isArray(raw.nodes)||!Array.isArray(raw.links))return g;
    for(const item of raw.nodes.slice(0,60)){
     if(!item||!Object.hasOwn(GD,item.type)||typeof item.id!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(item.id)||g.nodes.some(n=>n.id===item.id))continue;
-    g.nodes.push({id:item.id,type:item.type,name:String(item.name||GD[item.type].name).slice(0,70),...gPos(Number.isFinite(item.x)?item.x:100,Number.isFinite(item.y)?item.y:100),flip:item.flip===true,params:gParams(item.params,GD[item.type].params)});
+    g.nodes.push({id:item.id,type:item.type,name:String(item.name||GD[item.type].name).slice(0,70),...gPos(Number.isFinite(item.x)?item.x:100,Number.isFinite(item.y)?item.y:100),flip:item.flip===true,rotation:[90,180,270].includes(item.rotation)?item.rotation:0,params:gParams(item.params,GD[item.type].params)});
    }
    for(const l of raw.links.slice(0,120)){
     if(!l||typeof l.id!=='string'||!/^[A-Za-z][A-Za-z0-9_-]{0,40}$/.test(l.id)||g.links.some(x=>x.id===l.id)||gLinkError(g,l.from,l.to))continue;
@@ -63,11 +63,32 @@ const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq,
   function gRectFree(g,x,y,except=null){return g.nodes.every(n=>n.id===except||x+NW+20<=n.x||n.x+NW+20<=x||y+NH+20<=n.y||n.y+NH+20<=y)}
   function gSlot(g,x,y,except=null){const p=gPos(x,y);if(gRectFree(g,p.x,p.y,except))return p;let best=null,dist=Infinity;for(let y=40;y<=GH-NH-40;y+=20)for(let x=40;x<=GW-NW-40;x+=20)if(gRectFree(g,x,y,except)){let d=(x-p.x)**2+(y-p.y)**2;if(d<dist){best={x,y};dist=d}}return best}
   const gPortY=(n,i)=>n===1?60:n===2?40+i*40:n===3?20+i*40:20+i*20;
-  function gAnchor(g,end,dir){const n=g.nodes.find(n=>n.id===end.node);if(!n)return null;const ports=dir==='in'?GD[n.type].ins:GD[n.type].outs;const i=ports.indexOf(end.port);if(i<0)return null;const right=(dir==='out')!==!!n.flip;return {x:n.x+(right?NW:0),y:n.y+gPortY(ports.length,i),side:right?1:-1}}
+  // The symbol turns inside an upright card. Rendering and routing share these coordinates.
+  function gPortPosition(n,dir,i){
+    const count=(dir==='in'?GD[n.type].ins:GD[n.type].outs).length;
+    const sign=(dir==='out')!==!!n.flip?1:-1;
+    const y=gPortY(count,i);
+    const x=gSnap(NW*(i+1)/(count+1));
+    switch(n.rotation){
+      case 90: return {x:count===1?x:NW-x,y:sign>0?NH:0,dx:0,dy:sign};
+      case 180:return {x:sign>0?0:NW,y:120-y,dx:-sign,dy:0};
+      case 270:return {x,y:sign>0?0:NH,dx:0,dy:-sign};
+      default: return {x:sign>0?NW:0,y,dx:sign,dy:0};
+    }
+  }
+  function gAnchor(g,end,dir){
+    const n=g.nodes.find(n=>n.id===end.node);if(!n)return null;
+    const i=(dir==='in'?GD[n.type].ins:GD[n.type].outs).indexOf(end.port);
+    if(i<0)return null;
+    const p=gPortPosition(n,dir,i);
+    return {...p,x:n.x+p.x,y:n.y+p.y};
+  }
+  // Bottom edge is 112 px from the top, between routing grid lines.
+  const stub=p=>({x:p.x+p.dx*GRID,y:gSnap(p.y+p.dy*GRID)});
   const gSegment=(ax,ay,bx,by)=>{const a=ax+','+ay,b=bx+','+by;return a<b?a+'|'+b:b+'|'+a};
   function gRoute(g,l,occupied=new Set()){
    const a=gAnchor(g,l.from,'out'),b=gAnchor(g,l.to,'in');if(!a||!b)return [];
-   const s={x:a.x+a.side*20,y:a.y},t={x:b.x+b.side*20,y:b.y};const cols=GW/GRID+1,rows=GH/GRID+1,key=(x,y)=>y*cols+x;
+   const s=stub(a),t=stub(b);const cols=GW/GRID+1,rows=GH/GRID+1,key=(x,y)=>y*cols+x;
    const sx=s.x/GRID,sy=s.y/GRID,tx=t.x/GRID,ty=t.y/GRID,start=key(sx,sy),goal=key(tx,ty);
    const forbidden=(x,y)=>g.nodes.some(n=>x>n.x-12&&x<n.x+NW+12&&y>n.y-12&&y<n.y+NH+12);
    const parent=new Int32Array(cols*rows);parent.fill(-2);parent[start]=-1;
@@ -79,7 +100,20 @@ const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq,
   }
   function gRouteAll(g){
    const occupied=new Set(),routes=new Map();
-   for(const l of g.links){const pts=gRoute(g,l,occupied);routes.set(l.id,pts);for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=Math.sign(b.x-a.x)*GRID,dy=Math.sign(b.y-a.y)*GRID;let x=a.x,y=a.y;while(x!==b.x||y!==b.y){const nx=x+dx,ny=y+dy;occupied.add(gSegment(x,y,nx,ny));x=nx;y=ny}}}
+   for(const l of g.links){
+    const pts=gRoute(g,l,occupied);
+    routes.set(l.id,pts);
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1],b=pts[i];
+      let x=gSnap(a.x),y=gSnap(a.y);
+      const dx=gSnap(b.x)-x,dy=gSnap(b.y)-y;
+      const steps=(Math.abs(dx)+Math.abs(dy))/GRID;
+      for(let j=0;j<steps;j++){
+        const nx=x+Math.sign(dx)*GRID,ny=y+Math.sign(dy)*GRID;
+        occupied.add(gSegment(x,y,nx,ny));x=nx;y=ny;
+      }
+    }
+   }
    return routes;
   }
   const SB_EXAMPLES=Object.freeze({
@@ -171,5 +205,5 @@ const { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq,
    return g;
   }
 
-  return { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq, gLinkError, gNormalize, gValidate, gRectFree, gSlot, gPortY, gRouteAll, sbExampleProject };
+  return { GD, GP, GW, GH, NW, NH, GRID, gBlank, gClone, gClamp, gPos, gId, gEndEq, gLinkError, gNormalize, gValidate, gRectFree, gSlot, gPortPosition, gRouteAll, SB_EXAMPLES, sbExampleProject };
 })();

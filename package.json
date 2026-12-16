@@ -1,6 +1,6 @@
 {
   "name": "phaseform",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "scripts": {
     "test": "node scripts/build.mjs --check && node tests/live.mjs && node tests/legacy_compiler_tests.cjs && node tests/series_network_tests.cjs && node tests/validate_recorded.cjs && node tests/replay_solver.cjs && node tests/sync_tests.cjs && node validation/offline_tests.cjs && node validation/test.cjs",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Phaseform 1.1 · Thermodynamic workspace</title>
+<title>Phaseform 1.1.2 · Thermodynamic workspace</title>
 <meta name="description" content="Draw and solve vapor-compression refrigeration cycles on log p-h and T-s diagrams with real fluid properties from CoolProp. Single HTML file, runs in the browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23131715'/%3E%3Cpath d='M3 34C9 15 15 5 20 5s11 10 17 29M9 28h20l5-14H14z' fill='none' stroke='%23c9f36a' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,11 +174,11 @@
  <div class="sb-layout">
   <aside class="sb-palette" aria-label="Equipment library"><div class="sb-panel-title"><h2>Equipment</h2><span class="sb-micro">COMPONENTS</span></div><div id="sbLibrary" class="sb-library"></div><div class="sb-panel-bottom">Click to place or drag equipment onto the canvas.</div></aside>
   <section class="sb-center" aria-label="Piping workspace">
-   <div class="sb-toolbar"><button class="sb-btn" id="sbUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="sb-btn" id="sbRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><span class="sb-divider"></span><select id="sbTemplate" aria-label="System example"><option value="">System examples…</option><option value="simple">OTH 01 · Single-stage loop</option><option value="subcooled">OTH 02 · Single-stage + subcooler</option><option value="ihx">Internal heat exchanger · OTH 03</option><option value="two-stage">Two-stage intercooling · OTH 04</option><option value="flash">OTH 05 · Separator + mixer</option><option value="flash_complete">OTH 06 · Flash intercooler</option><optgroup label="Advanced exercises"><option value="adv01">Advanced 01 · Parallel flooded</option><option value="adv02">Advanced 02 · Parallel direct</option><option value="adv03">Advanced 03 · Complete intercooling</option><option value="adv03b">Advanced 03b · No external intercooler</option><option value="adv04">Advanced 04 · Vapor pressure regulation</option><option value="adv05">Advanced 05 · Direct + flooded</option></optgroup></select><button class="sb-btn" id="sbClear" title="Clear only the component graph">Clear</button><button class="sb-btn danger" id="sbDelete" disabled>Delete</button><span class="sb-spacer"></span><button class="sb-btn" id="sbZoomOut" aria-label="Zoom out">−</button><span id="sbZoomRead" class="sb-micro sb-zoom-read">100%</span><button class="sb-btn" id="sbZoomIn" aria-label="Zoom in">+</button><button class="sb-btn" id="sbFit">Fit</button></div>
-   <div class="sb-canvas-wrap" id="sbCanvas" tabindex="0" aria-label="Equipment canvas; select outlet then inlet to connect">
+   <div class="sb-toolbar"><button class="sb-btn" id="sbUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="sb-btn" id="sbRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><span class="sb-divider"></span><select id="sbTemplate" aria-label="System example"><option value="">System examples…</option></select><button class="sb-btn" id="sbClear" title="Clear only the component graph">Clear</button><button class="sb-btn" id="sbRotateLeft" title="Rotate counterclockwise (Shift+R)" aria-label="Rotate counterclockwise" disabled>↺</button><button class="sb-btn" id="sbRotateRight" title="Rotate clockwise (R)" disabled>↻ Rotate</button><button class="sb-btn danger" id="sbDelete" disabled>Delete</button><span class="sb-spacer"></span><button class="sb-btn" id="sbZoomOut" aria-label="Zoom out">−</button><span id="sbZoomRead" class="sb-micro sb-zoom-read">100%</span><button class="sb-btn" id="sbZoomIn" aria-label="Zoom in">+</button><button class="sb-btn" id="sbFit">Fit</button></div>
+   <div class="sb-canvas-wrap" id="sbCanvas" tabindex="0" aria-label="Equipment canvas. Drag to pan, scroll to zoom, R to rotate selected equipment. Select outlet then inlet to connect.">
     <div class="sb-stage-size" id="sbStageSize"><div class="sb-stage" id="sbStage"><svg class="sb-wires" id="sbWires" viewBox="0 0 1280 860" aria-label="Refrigerant connections"></svg><div id="sbNodes"></div></div><div class="sb-empty" id="sbEmpty"><b>Build a refrigeration system.</b><p>Choose components from the equipment library or start with a system example.</p></div></div>
    </div>
-   <div class="sb-canvas-footer"><strong id="sbHint" role="status">Connect outlet ◇ → inlet ○</strong><span id="sbCounts">0 equipment · 0 streams</span><span>Port-click connection · drag equipment · scroll canvas</span></div>
+   <div class="sb-canvas-footer"><strong id="sbHint" role="status">Connect outlet ◇ → inlet ○</strong><span id="sbCounts">0 equipment · 0 streams</span><span>Wheel to zoom · drag canvas to pan · R to rotate</span></div>
   </section>
   <aside class="sb-inspector" aria-label="System inspector"><div class="sb-panel-title"><h2>Inspector</h2><span class="sb-micro" id="sbInspectCode">SYSTEM</span></div><div class="sb-inspector-body" id="sbInspector"></div><div class="sb-issues" id="sbIssues"></div><div class="sb-panel-bottom">One- and two-stage series circuits, internal HX and pressure/temperature/duty constraints. Flash separation and mixing remain topology-only.</div></aside>
  </div>
@@ -242,6 +242,7 @@
 <script src="js/schematic.js"></script>
 <script src="js/phase.js"></script>
 <script src="js/editor.js"></script>
+<script src="js/canvas.js"></script>
 <script src="js/compile-cycle.js"></script>
 <script src="js/app.js"></script>
 </body>

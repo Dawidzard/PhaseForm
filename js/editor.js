@@ -37,17 +37,23 @@ function sbUndo(){if(!gHistory.length)return;gFuture.push(gClone(G));G=gHistory.
 function sbRedo(){if(!gFuture.length)return;gHistory.push(gClone(G));G=gFuture.pop();gSelection=gPending=null;sbChanged()}
 function sbHint(t){sb('sbHint').textContent=t}
 function sbSelect(kind,id){gSelection={kind,id};sbRender()}
-function sbFocus(id){const n=sbNode(id);if(!n)return;sbSelect('node',id);const cv=sb('sbCanvas');cv.scrollLeft=Math.max(0,(n.x+NW/2)*gZoom-cv.clientWidth/2);cv.scrollTop=Math.max(0,(n.y+NH/2)*gZoom-cv.clientHeight/2)}
-function sbZoomSet(z){gZoom=gClamp(z,.35,1.65);sb('sbStage').style.transform='scale('+gZoom+')';sb('sbStageSize').style.width=(GW*gZoom)+'px';sb('sbStageSize').style.height=(GH*gZoom)+'px';sb('sbZoomRead').textContent=Math.round(gZoom*100)+'%'}
-function sbFit(){const cv=sb('sbCanvas');if(cv.clientWidth===0)return;let xmax=GW,ymax=GH;if(G.nodes.length){const pts=[...gRouteAll(G).values()].flat();xmax=Math.max(...G.nodes.map(n=>n.x+NW),...pts.map(p=>p.x))+35;ymax=Math.max(...G.nodes.map(n=>n.y+NH),...pts.map(p=>p.y))+35}sbZoomSet(Math.min(1.15,(cv.clientWidth-10)/xmax,(cv.clientHeight-10)/ymax));cv.scrollTop=cv.scrollLeft=0}
-function sbPoint(e){const r=sb('sbStage').getBoundingClientRect();return{x:(e.clientX-r.left)/gZoom,y:(e.clientY-r.top)/gZoom}}
+function sbRotate(degrees){
+ const n=gSelection?.kind==='node'&&sbNode(gSelection.id);
+ if(!n||gDrag)return;
+ sbCommit();
+ n.rotation=((n.rotation||0)+degrees+360)%360;
+ gPending=null;
+ sbChanged();
+ sbHint(n.name+' · '+n.rotation+'°');
+}
 function sbAdd(type,x,y){
  if(!Object.hasOwn(GD,type)||G.nodes.length>=60)return sbHint('Equipment limit reached.');
- const cv=sb('sbCanvas');const pos=gSlot(G,x??cv.scrollLeft/gZoom+cv.clientWidth/(gZoom*2)-NW/2,y??cv.scrollTop/gZoom+cv.clientHeight/(gZoom*2)-NH/2);
+ const center=sbCanvasCenter();
+ const pos=gSlot(G,x??center.x-NW/2,y??center.y-NH/2);
  if(!pos)return sbHint('No free position on the canvas.');
  sbCommit();const id=gId('C',G.nodes);const spec=GD[type],same=G.nodes.filter(n=>n.type===type).length;
- G.nodes.push({id,type,name:spec.name+(same?' '+(same+1):''),...pos,flip:false,params:{}});
- gSelection={kind:'node',id};gPending=null;sbChanged();sbHint('Equipment added · select a port to connect.');sbFocus(id);
+ G.nodes.push({id,type,name:spec.name+(same?' '+(same+1):''),...pos,flip:false,rotation:0,params:{}});
+ gSelection={kind:'node',id};gPending=null;sbChanged();sbHint('Equipment added · select a port to connect.');sbReveal(sbNode(id));
 }
 function sbDelete(){if(!gSelection)return;const {kind,id}=gSelection;sbCommit();if(kind==='node'){G.nodes=G.nodes.filter(n=>n.id!==id);G.links=G.links.filter(l=>l.from.node!==id&&l.to.node!==id)}else G.links=G.links.filter(l=>l.id!==id);gSelection=gPending=null;sbChanged();sbHint('Selection removed.')}
 function sbConnected(end,dir){return G.links.find(l=>gEndEq(dir==='out'?l.from:l.to,end))}
@@ -69,11 +75,13 @@ function sbRenderNodes(){
  sb('sbNodes').innerHTML=G.nodes.map(n=>{
  const spec=GD[n.type],sel=gSelection?.kind==='node'&&gSelection.id===n.id;
  const ports=['in','out'].flatMap(dir=>{let ps=dir==='in'?spec.ins:spec.outs;return ps.map((p,i)=>{
- const end={node:n.id,port:p},link=sbConnected(end,dir),pending=gPending&&gPending.dir===dir&&gEndEq(end,gPending),compatible=gPending&&gPending.dir!==dir&&!link&&gPending.node!==n.id;const right=(dir==='out')!==!!n.flip;let x=right?NW:0,y=gPortY(ps.length,i);
- return '<button class="sb-port'+(link?' connected':'')+(pending?' pending':'')+(compatible?' compatible':'')+'" data-node="'+esc(n.id)+'" data-port="'+esc(p)+'" data-dir="'+dir+'" style="left:'+x+'px;top:'+y+'px" title="'+esc(n.name+' · '+p+(link?' · '+link.name:''))+'" aria-label="'+esc(n.name+' '+p+(link?' connected':''))+'"></button>'+(ps.length>1?'<span class="sb-port-label" style="top:'+(y-14)+'px;'+(!right?'right:100%;margin-right:10px':'left:100%;margin-left:10px')+'">'+esc(p.replace('_',' '))+'</span>':'')
+ const end={node:n.id,port:p},link=sbConnected(end,dir),pending=gPending&&gPending.dir===dir&&gEndEq(end,gPending),compatible=gPending&&gPending.dir!==dir&&!link&&gPending.node!==n.id;
+ const {x,y,dx,dy}=gPortPosition(n,dir,i);
+ const labelStyle=dy?'left:'+x+'px;top:'+(y+(dy>0?11:-23))+'px':'top:'+(y-14)+'px;'+(dx<0?'right:100%;margin-right:10px':'left:100%;margin-left:10px');
+ return '<button class="sb-port'+(link?' connected':'')+(pending?' pending':'')+(compatible?' compatible':'')+'" data-node="'+esc(n.id)+'" data-port="'+esc(p)+'" data-dir="'+dir+'" style="left:'+x+'px;top:'+y+'px" title="'+esc(n.name+' · '+p+(link?' · '+link.name:''))+'" aria-label="'+esc(n.name+' '+p+(link?' connected':''))+'"></button>'+(ps.length>1?'<span class="sb-port-label'+(dy?' vertical':'')+'" style="'+labelStyle+'">'+esc(p.replace('_',' '))+'</span>':'')
  })}).join('');
  const paramText=Object.entries(n.params).map(([k,v])=>k.replace('_',' ')+' '+v).join(' · ');
- return '<div class="sb-node'+(sel?' selected':'')+(n.flip?' flipped':'')+'" data-node-box="'+esc(n.id)+'" tabindex="0" aria-label="'+esc(n.name)+'" style="left:'+n.x+'px;top:'+n.y+'px"><div class="sb-node-header"><b>'+esc(spec.short)+' / '+esc(n.id)+'</b><span>'+spec.ins.length+' IN · '+spec.outs.length+' OUT</span></div><div class="sb-node-core">'+gSymbol(n.type)+'<div><strong>'+esc(n.name)+'</strong><small>'+esc(spec.group.toUpperCase())+'</small></div></div><div class="sb-node-foot">'+esc(paramText||'SPECIFY INPUTS →')+'</div>'+ports+'</div>'
+ return '<div class="sb-node'+(sel?' selected':'')+(n.flip?' flipped':'')+'" data-node-box="'+esc(n.id)+'" tabindex="0" aria-label="'+esc(n.name)+'" style="--rotation:'+(n.rotation||0)+'deg;left:'+n.x+'px;top:'+n.y+'px"><div class="sb-node-header"><b>'+esc(spec.short)+' / '+esc(n.id)+'</b><span>'+spec.ins.length+' IN · '+spec.outs.length+' OUT</span></div><div class="sb-node-core">'+gSymbol(n.type)+'<div><strong>'+esc(n.name)+'</strong><small>'+esc(spec.group.toUpperCase())+'</small></div></div><div class="sb-node-foot">'+esc(paramText||'SPECIFY INPUTS →')+'</div>'+ports+'</div>'
  }).join('');
  sb('sbEmpty').hidden=!!G.nodes.length;
 }
@@ -96,6 +104,7 @@ function sbRenderStatus(){
  sb('sbIssues').innerHTML='<b>TOPOLOGY CHECK</b>'+(!G.nodes.length?'Add equipment to start.':v.closed?'<span class="sb-current">All ports connected in one directed network.</span>':v.missing.length?v.missing.map(p=>'<button data-node-issue="'+esc(p.node)+'">'+esc(sbNode(p.node)?.name)+' / '+esc(p.port)+' · unconnected</button>').join(''):'All ports connected, but the system contains separate directed networks.');
  sb('sbUndo').disabled=!gHistory.length;sb('sbRedo').disabled=!gFuture.length;sb('sbDelete').disabled=!gSelection;
  sb('sbClear').disabled=!G.nodes.length;
+ sb('sbRotateLeft').disabled=sb('sbRotateRight').disabled=gSelection?.kind!=='node';
  ccRender();
 }
 function sbRender(){if(document.activeElement!==sb('sbTitle'))sb('sbTitle').value=S.title;sbRenderNodes();sbRenderWires();sbRenderInspector();sbRenderStatus()}
@@ -112,10 +121,17 @@ function sbLoadExample(name){
  sbHint('Example loaded · '+p.fluid+' · '+p.ref+' · '+p.unit+' · ready to compile.');
  return true;
 }
+// Use the project titles in the picker, including the Advanced 03b variant.
+const systemOptions = advanced => Object.entries(SB_EXAMPLES)
+  .filter(([key])=>key.startsWith('adv')===advanced)
+  .map(([key,project])=>`<option value="${esc(key)}">${esc(project.title)}</option>`).join('');
+sb('sbTemplate').innerHTML += systemOptions(false)
+  + '<optgroup label="Advanced exercises">'+systemOptions(true)+'</optgroup>';
 sb('sbTemplate').onchange=e=>{const v=e.target.value;e.target.value='';if(v)sbLoadExample(v);};
-sb('sbClear').onclick=()=>{if(G.nodes.length&&confirm('Clear the system graph? Existing cycle analysis is kept.')){sbCommit();G=gBlank();gSelection=gPending=null;sbChanged();sbHint('Blank system.')}};
+sb('sbClear').onclick=()=>{if(G.nodes.length&&confirm('Clear the system graph? Existing cycle analysis is kept.')){sbCommit();G=gBlank();gSelection=gPending=null;sbChanged();sbFit();sbHint('Blank system.')}};
 sb('sbUndo').onclick=sbUndo;sb('sbRedo').onclick=sbRedo;sb('sbDelete').onclick=sbDelete;
-sb('sbZoomOut').onclick=()=>sbZoomSet(gZoom/1.18);sb('sbZoomIn').onclick=()=>sbZoomSet(gZoom*1.18);sb('sbFit').onclick=sbFit;
+sb('sbRotateLeft').onclick=()=>sbRotate(-90);
+sb('sbRotateRight').onclick=()=>sbRotate(90);
 sb('sbTitle').addEventListener('input',e=>{S.title=e.target.value;renderHeader();save()});
 sb('sbNodes').addEventListener('click',e=>{const p=e.target.closest('[data-port]');if(p){sbPortClick(p.dataset.node,p.dataset.port,p.dataset.dir);return}const n=e.target.closest('[data-node-box]');if(n&&!gDrag&&gSelection?.id!==n.dataset.nodeBox)sbSelect('node',n.dataset.nodeBox)});
 sb('sbNodes').addEventListener('pointerdown',e=>{
@@ -132,7 +148,6 @@ function sbEndDrag(e,cancel=false){if(!gDrag||e.pointerId!==gDrag.pid)return;con
 sb('sbNodes').addEventListener('pointerup',e=>sbEndDrag(e));sb('sbNodes').addEventListener('pointercancel',e=>sbEndDrag(e,true));sb('sbNodes').addEventListener('lostpointercapture',e=>sbEndDrag(e,true));
 sb('sbWires').addEventListener('click',e=>{const l=e.target.closest('[data-link]');if(l){gPending=null;sbSelect('link',l.dataset.link)}});
 sb('sbWires').addEventListener('keydown',e=>{const l=e.target.closest('[data-link]');if(l&&['Enter',' '].includes(e.key)){e.preventDefault();sbSelect('link',l.dataset.link)}});
-sb('sbStage').addEventListener('click',e=>{if(e.target===sb('sbStage')){gSelection=gPending=null;sbRender();sbHint('Connect outlet ◇ → inlet ○')}});
 sb('sbNodes').addEventListener('keydown',e=>{const n=e.target.closest('[data-node-box]');if(n&&!e.target.closest('[data-port]')&&['Enter',' '].includes(e.key)){e.preventDefault();sbSelect('node',n.dataset.nodeBox)}});
 sb('sbInspector').addEventListener('change',e=>{
  const obj=gSelection?.kind==='node'?sbNode(gSelection.id):sbLink(gSelection?.id);if(!obj)return;
@@ -143,6 +158,9 @@ sb('sbInspector').addEventListener('click',e=>{const b=e.target.closest('button'
 sb('sbIssues').addEventListener('click',e=>{const b=e.target.closest('[data-node-issue]');if(b)sbFocus(b.dataset.nodeIssue)});
 document.addEventListener('keydown',e=>{
  if(workspaceMode!=='system')return;const typing=e.target.matches?.('input,textarea,select');
+ if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='r'&&gSelection?.kind==='node'){
+   e.preventDefault();if(!e.repeat)sbRotate(e.shiftKey?-90:90);
+ }
  if(e.key==='Escape'&&!typing){gPending=gSelection=null;sbRender();sbHint('Selection cleared.');e.preventDefault()}
  if(!typing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?sbRedo():sbUndo()}
  if(!typing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();sbRedo()}

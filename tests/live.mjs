@@ -64,6 +64,7 @@ await bundled('runFull()');
 assert.equal(bundled('fullReport.total.pass'),12);
 console.log('Standalone runner: 12/12 PASS');
 const run = workstation('phaseform_v1_1_test_runner.html');
+run(read('tests/editor.js'),'tests/editor.js');
 await run('('+suite.toString()+')();','regression-suite');
 
 async function suite(){

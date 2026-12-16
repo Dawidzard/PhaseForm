@@ -1,7 +1,7 @@
 {
   "app": "Ciklon",
   "format": 1,
-  "title": "OTH 01 — Single-stage vapor compression",
+  "title": "OTH 01 · Single-stage loop",
   "fluid": "R717",
   "ref": "IIR",
   "unit": "bar",

@@ -1,0 +1,6 @@
+Actual solver kernel replay OTH 1: 4 property lookups, 4 states, 6 formulas, PASS
+Actual solver kernel replay OTH 2: 5 property lookups, 5 states, 7 formulas, PASS
+Actual solver kernel replay OTH 3: 7 property lookups, 7 states, 10 formulas, PASS
+Actual solver kernel replay OTH 4: 7 property lookups, 7 states, 8 formulas, PASS
+Actual solver kernel replay OTH 5: 11 property lookups, 11 states, 22 formulas, PASS
+Actual solver kernel replay OTH 6: 10 property lookups, 10 states, 21 formulas, PASS

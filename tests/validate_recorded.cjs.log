@@ -1,0 +1,7 @@
+OTH 01 PASS: 4 states, COP=5.58744402, balance=0.000e+0; 29 checks
+OTH 02 PASS: 5 states, COP=5.82827642, balance=0.000e+0; 34 checks
+OTH 03 PASS: 7 states, COP=5.14722187, balance=-2.274e-12; 51 checks
+OTH 04 PASS: 7 states, COP=2.61207098, balance=0.000e+0; 53 checks
+OTH 05 PASS: 11 states, COP=2.81592793, balance=7.105e-14; 100 checks
+OTH 06 PASS: 10 states, COP=2.92857734, balance=-2.132e-14; 96 checks
+Additional tests: 20/20 PASS

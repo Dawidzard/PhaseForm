@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "pass": 16,
+    "fail": 0
+  },
+  "tests": [
+    {
+      "name": "IHX creates 6 real states plus baseline reference state",
+      "pass": true
+    },
+    {
+      "name": "IHX channels independently mapped",
+      "pass": true
+    },
+    {
+      "name": "IHX hot temperature can determine cold enthalpy",
+      "pass": true
+    },
+    {
+      "name": "IHX effectiveness creates thermodynamic enthalpy limits",
+      "pass": true
+    },
+    {
+      "name": "Missing HX constraint or mixed constraint mode rejected",
+      "pass": true
+    },
+    {
+      "name": "Two-stage cycle discovers three pressure domains and seven stream states",
+      "pass": true
+    },
+    {
+      "name": "Known intermediate pressure supersedes equal-ratio default",
+      "pass": true
+    },
+    {
+      "name": "Pressure-only outer states compiled in selected pressure unit",
+      "pass": true
+    },
+    {
+      "name": "Pressure plus superheat creates auxiliary saturation state",
+      "pass": true
+    },
+    {
+      "name": "Known outlet temperature plus superheat infers saturation temperature",
+      "pass": true
+    },
+    {
+      "name": "Cooling duty resolves previously unknown mass flow",
+      "pass": true
+    },
+    {
+      "name": "Known compressor power resolves previously unknown mass flow",
+      "pass": true
+    },
+    {
+      "name": "Mutually incompatible pressures in pressure-equal domain rejected",
+      "pass": true
+    },
+    {
+      "name": "No constraint for intercooler rejects state generation",
+      "pass": true
+    },
+    {
+      "name": "Advanced graph and plan independent of order of storage arrays",
+      "pass": true
+    },
+    {
+      "name": "Series-only network planner rejects a branch",
+      "pass": true
+    }
+  ]
+}

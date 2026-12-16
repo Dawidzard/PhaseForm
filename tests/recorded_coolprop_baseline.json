@@ -1,0 +1,3351 @@
+{
+  "schema": "phaseform-oth-test-report/v1",
+  "startedAt": "2026-12-15T19:51:47.385Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "engine": {
+    "expected": "CoolProp WASM 6.6.0",
+    "loaded": true
+  },
+  "sources": {
+    "phaseform_iter09.html": "973d408582b10a73b4edc6a5064d6e71cf352bb280162448de510cdcfc2fe4f8",
+    "phaseform_oth_test_projects.zip": "21f2ff322dfd653e7f6724f7eb15466bc8ce907eb09bda986642d27a61dfcb9d"
+  },
+  "reference": {
+    "document": "OTH rešenja zadataka.pdf",
+    "tolerances": "COP 3%; other heat/work 8%; T_out 5 °C; delta_COP 0.20; drop_pct 3 percentage points; a 0.02; g 0.01. Heuristic comparison, not a certified uncertainty bound.",
+    "notes": "Handwritten values use diagrams and rounding; actual P,T subcooled liquid used in several models. No cached state values. Grid/isoline generation disabled for this batch."
+  },
+  "cases": [
+    {
+      "id": 1,
+      "title": "OTH 01 — Single-stage cycle",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 01 — Single-stage cycle",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings.",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-10",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PS",
+            "a": "p3",
+            "b": "s1"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h3"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "q0",
+            "expr": "h1-h4",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "h2-h1",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qkd",
+            "expr": "h2-h3",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          },
+          {
+            "name": "T_out",
+            "expr": "t2",
+            "unit": "°C"
+          }
+        ]
+      },
+      "status": "REVIEW",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-10",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 1450.274044146378,
+          "s_kJkgK": 5.7552257675458875,
+          "v_m3kg": 0.4182849979990939,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PS",
+          "a": "p3",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 88.27525131427143,
+          "h_kJkg": 1648.7013336537639,
+          "s_kJkgK": 5.755225767545888,
+          "v_m3kg": 0.142101255180519,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h3",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.5420341558795976,
+          "v_m3kg": 0.06182125342587403,
+          "x": 0.14466072661096463
+        }
+      ],
+      "results": [
+        {
+          "name": "q0",
+          "expression": "h1-h4",
+          "unit": "kJ/kg",
+          "value": 1108.7013726099835,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "h2-h1",
+          "unit": "kJ/kg",
+          "value": 198.42728950738592,
+          "error": ""
+        },
+        {
+          "name": "qkd",
+          "expression": "h2-h3",
+          "unit": "kJ/kg",
+          "value": 1307.1286621173695,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 5.5874440222533766,
+          "error": ""
+        },
+        {
+          "name": "T_out",
+          "expression": "t2",
+          "unit": "°C",
+          "value": 88.27525131427143,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "4",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -10,
+          "expected": -10,
+          "tolerance": 0.001,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 2 input s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "tolerance": 0.0005755225767545888,
+          "pass": true
+        },
+        {
+          "name": "State 3 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 3 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 4 input p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "tolerance": 0.00029063951638929643,
+          "pass": true
+        },
+        {
+          "name": "State 4 input h",
+          "actual": 341.5726715363943,
+          "expected": 341.5726715363943,
+          "tolerance": 0.03415726715363943,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 5.5874440222533766,
+          "expected": 5.5874440222533766,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        1
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1108.7013726099835,
+          "expected": 1108.34,
+          "tolerance": 88.6672,
+          "pass": true,
+          "relativeErrorPct": 0.03260485139791206
+        },
+        {
+          "name": "w",
+          "actual": 198.42728950738592,
+          "expected": 179.58,
+          "tolerance": 14.3664,
+          "pass": false,
+          "relativeErrorPct": 10.495205205137491
+        },
+        {
+          "name": "qkd",
+          "actual": 1307.1286621173695,
+          "expected": 1287.92,
+          "tolerance": 103.0336,
+          "pass": true,
+          "relativeErrorPct": 1.4914483910001697
+        },
+        {
+          "name": "COP",
+          "actual": 5.5874440222533766,
+          "expected": 6.172,
+          "tolerance": 0.18516,
+          "pass": false,
+          "relativeErrorPct": -9.471094908402838
+        },
+        {
+          "name": "T_out",
+          "actual": 88.27525131427143,
+          "expected": 82,
+          "tolerance": 5,
+          "pass": false,
+          "relativeErrorPct": 7.65274550520906
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 22
+    },
+    {
+      "id": 2,
+      "title": "OTH 02 — External liquid subcooling",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 02 — External liquid subcooling",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. Liquid at 20 °C is evaluated at condenser pressure (not saturated-liquid approximation).",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-10",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PS",
+            "a": "p3",
+            "b": "s1"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "PT",
+            "a": "p3",
+            "b": "20"
+          },
+          {
+            "id": 5,
+            "label": "5",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h4"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "q0",
+            "expr": "h1-h5",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "h2-h1",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qkd",
+            "expr": "h2-h3",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qph",
+            "expr": "h3-h4",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          }
+        ]
+      },
+      "status": "REVIEW",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-10",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 1450.274044146378,
+          "s_kJkgK": 5.7552257675458875,
+          "v_m3kg": 0.4182849979990939,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PS",
+          "a": "p3",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 88.27525131427143,
+          "h_kJkg": 1648.7013336537639,
+          "s_kJkgK": 5.755225767545888,
+          "v_m3kg": 0.142101255180519,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "PT",
+          "a": "p3",
+          "b": "20",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795864,
+          "T_C": 20,
+          "h_kJkg": 293.78495240093105,
+          "s_kJkgK": 1.3271399589810302,
+          "v_m3kg": 0.0016375576249146684,
+          "x": null
+        },
+        {
+          "id": 5,
+          "label": "5",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h4",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 293.78495240093105,
+          "s_kJkgK": 1.3604353752014164,
+          "v_m3kg": 0.04645680116805859,
+          "x": 0.10779352866926491
+        }
+      ],
+      "results": [
+        {
+          "name": "q0",
+          "expression": "h1-h5",
+          "unit": "kJ/kg",
+          "value": 1156.4890917454468,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "h2-h1",
+          "unit": "kJ/kg",
+          "value": 198.42728950738592,
+          "error": ""
+        },
+        {
+          "name": "qkd",
+          "expression": "h2-h3",
+          "unit": "kJ/kg",
+          "value": 1307.1286621173695,
+          "error": ""
+        },
+        {
+          "name": "qph",
+          "expression": "h3-h4",
+          "unit": "kJ/kg",
+          "value": 47.78771913546325,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 5.828276416094469,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "points": 49,
+          "kind": "Subcooling"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "5",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -10,
+          "expected": -10,
+          "tolerance": 0.001,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 2 input s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "tolerance": 0.0005755225767545888,
+          "pass": true
+        },
+        {
+          "name": "State 3 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 3 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 4 input p",
+          "actual": 11.665360629795863,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 4 input T",
+          "actual": 20,
+          "expected": 20,
+          "tolerance": 0.002,
+          "pass": true
+        },
+        {
+          "name": "State 5 input p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "tolerance": 0.00029063951638929643,
+          "pass": true
+        },
+        {
+          "name": "State 5 input h",
+          "actual": 293.78495240093105,
+          "expected": 293.78495240093105,
+          "tolerance": 0.029378495240093106,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 5.828276416094469,
+          "expected": 5.828276416094469,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        2
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1156.4890917454468,
+          "expected": 1156.46,
+          "tolerance": 92.5168,
+          "pass": true,
+          "relativeErrorPct": 0.0025155859646463323
+        },
+        {
+          "name": "w",
+          "actual": 198.42728950738592,
+          "expected": 179.58,
+          "tolerance": 14.3664,
+          "pass": false,
+          "relativeErrorPct": 10.495205205137491
+        },
+        {
+          "name": "qph",
+          "actual": 47.78771913546325,
+          "expected": 48.12,
+          "tolerance": 3.8495999999999997,
+          "pass": true,
+          "relativeErrorPct": -0.6905254873997273
+        },
+        {
+          "name": "COP",
+          "actual": 5.828276416094469,
+          "expected": 6.44,
+          "tolerance": 0.1932,
+          "pass": false,
+          "relativeErrorPct": -9.498813414682166
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 19
+    },
+    {
+      "id": 3,
+      "title": "OTH 03 — Internal liquid-suction heat exchanger",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 03 — Internal liquid-suction heat exchanger",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. State 2ref is the unconnected reference-cycle compressor outlet. Equal mass flow and adiabatic internal heat exchanger.",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-10",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PT",
+            "a": "p1",
+            "b": "30"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "PS",
+            "a": "p4",
+            "b": "s2"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 5,
+            "label": "5",
+            "pair": "PH",
+            "a": "p4",
+            "b": "h4-(h2-h1)"
+          },
+          {
+            "id": 6,
+            "label": "6",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h5"
+          },
+          {
+            "id": 7,
+            "label": "2ref",
+            "pair": "PS",
+            "a": "p4",
+            "b": "s1"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 6
+          },
+          {
+            "a": 6,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "q0",
+            "expr": "h1-h6",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "h3-h2",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          },
+          {
+            "name": "COP_ref",
+            "expr": "(h1-h4)/(h2ref-h1)",
+            "unit": ""
+          },
+          {
+            "name": "delta_COP",
+            "expr": "COP_ref-COP",
+            "unit": ""
+          },
+          {
+            "name": "drop_pct",
+            "expr": "100*delta_COP/COP_ref",
+            "unit": "%"
+          }
+        ]
+      },
+      "status": "REVIEW",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-10",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 1450.274044146378,
+          "s_kJkgK": 5.7552257675458875,
+          "v_m3kg": 0.4182849979990939,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PT",
+          "a": "p1",
+          "b": "30",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.63951638927745,
+          "T_C": 30,
+          "h_kJkg": 1546.2922219057828,
+          "s_kJkgK": 6.095305524533946,
+          "v_m3kg": 0.4945575384513707,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "PS",
+          "a": "p4",
+          "b": "s2",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 141.06697988576946,
+          "h_kJkg": 1780.3446061268462,
+          "s_kJkgK": 6.095305524533946,
+          "v_m3kg": 0.1671144746394844,
+          "x": null
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 5,
+          "label": "5",
+          "pair": "PH",
+          "a": "p4",
+          "b": "h4-(h2-h1)",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629794802,
+          "T_C": 9.731644224862748,
+          "h_kJkg": 245.55449377699173,
+          "s_kJkgK": 1.1596723748934679,
+          "v_m3kg": 0.0015984559877606026,
+          "x": null
+        },
+        {
+          "id": 6,
+          "label": "6",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h5",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 290.6395163892964,
+          "T_C": -10,
+          "h_kJkg": 245.55449377699173,
+          "s_kJkgK": 1.1771541339932108,
+          "v_m3kg": 0.03095000167425022,
+          "x": 0.07058476673050594
+        },
+        {
+          "id": 7,
+          "label": "2ref",
+          "pair": "PS",
+          "a": "p4",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 88.27525131427143,
+          "h_kJkg": 1648.7013336537639,
+          "s_kJkgK": 5.755225767545888,
+          "v_m3kg": 0.142101255180519,
+          "x": null
+        }
+      ],
+      "results": [
+        {
+          "name": "q0",
+          "expression": "h1-h6",
+          "unit": "kJ/kg",
+          "value": 1204.7195503693863,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "h3-h2",
+          "unit": "kJ/kg",
+          "value": 234.05238422106345,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 5.147221868210168,
+          "error": ""
+        },
+        {
+          "name": "COP_ref",
+          "expression": "(h1-h4)/(h2ref-h1)",
+          "unit": "",
+          "value": 5.5874440222533766,
+          "error": ""
+        },
+        {
+          "name": "delta_COP",
+          "expression": "COP_ref-COP",
+          "unit": "",
+          "value": 0.44022215404320875,
+          "error": ""
+        },
+        {
+          "name": "drop_pct",
+          "expression": "100*delta_COP/COP_ref",
+          "unit": "%",
+          "value": 7.878775201861804,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Superheating"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "points": 49,
+          "kind": "Subcooling"
+        },
+        {
+          "from": "5",
+          "to": "6",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "6",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -10,
+          "expected": -10,
+          "tolerance": 0.001,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 2.9063951638927743,
+          "expected": 2.906395163892964,
+          "tolerance": 0.00029063951638929643,
+          "pass": true
+        },
+        {
+          "name": "State 2 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 3 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 3 input s",
+          "actual": 6.095305524533946,
+          "expected": 6.095305524533946,
+          "tolerance": 0.0006095305524533946,
+          "pass": true
+        },
+        {
+          "name": "State 4 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 4 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 5 input p",
+          "actual": 11.665360629794803,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 5 input h",
+          "actual": 245.55449377699173,
+          "expected": 245.5544937769895,
+          "tolerance": 0.02455544937769895,
+          "pass": true
+        },
+        {
+          "name": "State 6 input p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "tolerance": 0.00029063951638929643,
+          "pass": true
+        },
+        {
+          "name": "State 6 input h",
+          "actual": 245.55449377699173,
+          "expected": 245.55449377699173,
+          "tolerance": 0.024555449377699174,
+          "pass": true
+        },
+        {
+          "name": "State 2ref input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 2ref input s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "tolerance": 0.0005755225767545888,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 5.147221868210168,
+          "expected": 5.147221868210168,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": -2.2737367544323206e-12,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        3
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1204.7195503693863,
+          "expected": 1207.92,
+          "tolerance": 96.6336,
+          "pass": true,
+          "relativeErrorPct": -0.2649554300461765
+        },
+        {
+          "name": "w",
+          "actual": 234.05238422106345,
+          "expected": 220,
+          "tolerance": 17.6,
+          "pass": true,
+          "relativeErrorPct": 6.387447373210659
+        },
+        {
+          "name": "COP",
+          "actual": 5.147221868210168,
+          "expected": 5.49,
+          "tolerance": 0.1647,
+          "pass": false,
+          "relativeErrorPct": -6.2436818176654345
+        },
+        {
+          "name": "COP_ref",
+          "actual": 5.5874440222533766,
+          "expected": 6.17,
+          "tolerance": 0.1851,
+          "pass": false,
+          "relativeErrorPct": -9.441750044515775
+        },
+        {
+          "name": "delta_COP",
+          "actual": 0.44022215404320875,
+          "expected": 0.68,
+          "tolerance": 0.2,
+          "pass": false,
+          "relativeErrorPct": -35.26144793482224
+        },
+        {
+          "name": "drop_pct",
+          "actual": 7.878775201861804,
+          "expected": 11,
+          "tolerance": 3,
+          "pass": false,
+          "relativeErrorPct": -28.37477089216542
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 29
+    },
+    {
+      "id": 4,
+      "title": "OTH 04 — Two-stage compression with external intercooling",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 04 — Two-stage compression with external intercooling",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. Intermediate pressure = geometric mean, as in handwritten solution.",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-40",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PS",
+            "a": "sqrt(p1*p5)",
+            "b": "s1"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "PT",
+            "a": "p2",
+            "b": "26"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "PS",
+            "a": "p5",
+            "b": "s3"
+          },
+          {
+            "id": 5,
+            "label": "5",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 6,
+            "label": "6",
+            "pair": "PT",
+            "a": "p5",
+            "b": "26"
+          },
+          {
+            "id": 7,
+            "label": "7",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h6"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 6
+          },
+          {
+            "a": 6,
+            "b": 7
+          },
+          {
+            "a": 7,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "q0",
+            "expr": "h1-h7",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "(h2-h1)+(h4-h3)",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qkd",
+            "expr": "h4-h5",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qph",
+            "expr": "h5-h6",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qmh",
+            "expr": "h2-h3",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          },
+          {
+            "name": "T_out",
+            "expr": "t4",
+            "unit": "°C"
+          }
+        ]
+      },
+      "status": "PASS",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-40",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -40,
+          "h_kJkg": 1408.1361095960415,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 1.5537630980820314,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PS",
+          "a": "sqrt(p1*p5)",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": 50.00171938524937,
+          "h_kJkg": 1592.0714520163565,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 0.5336656786774258,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "PT",
+          "a": "p2",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355803273,
+          "T_C": 26,
+          "h_kJkg": 1537.150267045841,
+          "s_kJkgK": 6.067509894332764,
+          "v_m3kg": 0.4899421621839539,
+          "x": null
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "PS",
+          "a": "p5",
+          "b": "s3",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 136.4352949093253,
+          "h_kJkg": 1768.8956766330093,
+          "s_kJkgK": 6.067509894332762,
+          "v_m3kg": 0.16498000696742882,
+          "x": null
+        },
+        {
+          "id": 5,
+          "label": "5",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 6,
+          "label": "6",
+          "pair": "PT",
+          "a": "p5",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629800473,
+          "T_C": 26,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.4235910146325814,
+          "v_m3kg": 0.001662278541599981,
+          "x": null
+        },
+        {
+          "id": 7,
+          "label": "7",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h6",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -39.99999999999994,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.5870945391372824,
+          "v_m3kg": 0.3404818400824252,
+          "x": 0.218404425623239
+        }
+      ],
+      "results": [
+        {
+          "name": "q0",
+          "expression": "h1-h7",
+          "unit": "kJ/kg",
+          "value": 1085.7876310171605,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "(h2-h1)+(h4-h3)",
+          "unit": "kJ/kg",
+          "value": 415.6807520074833,
+          "error": ""
+        },
+        {
+          "name": "qkd",
+          "expression": "h4-h5",
+          "unit": "kJ/kg",
+          "value": 1427.323005096615,
+          "error": ""
+        },
+        {
+          "name": "qph",
+          "expression": "h5-h6",
+          "unit": "kJ/kg",
+          "value": 19.224192957513424,
+          "error": ""
+        },
+        {
+          "name": "qmh",
+          "expression": "h2-h3",
+          "unit": "kJ/kg",
+          "value": 54.92118497051547,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 2.612070984219191,
+          "error": ""
+        },
+        {
+          "name": "T_out",
+          "expression": "t4",
+          "unit": "°C",
+          "value": 136.4352949093253,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 49,
+          "kind": "Desuperheating"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "5",
+          "to": "6",
+          "points": 49,
+          "kind": "Subcooling"
+        },
+        {
+          "from": "6",
+          "to": "7",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "7",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -40,
+          "expected": -40,
+          "tolerance": 0.004,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 2 input s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "tolerance": 0.000624412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 input p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 3 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 4 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 4 input s",
+          "actual": 6.067509894332762,
+          "expected": 6.067509894332764,
+          "tolerance": 0.0006067509894332764,
+          "pass": true
+        },
+        {
+          "name": "State 5 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 5 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 6 input p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 6 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 7 input p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 7 input h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "tolerance": 0.03223484785788809,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 2.612070984219191,
+          "expected": 2.612070984219191,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        4
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1085.7876310171605,
+          "expected": 1085.68,
+          "tolerance": 86.85440000000001,
+          "pass": true,
+          "relativeErrorPct": 0.009913696223604478
+        },
+        {
+          "name": "w",
+          "actual": 415.6807520074833,
+          "expected": 413.59,
+          "tolerance": 33.087199999999996,
+          "pass": true,
+          "relativeErrorPct": 0.5055131911998191
+        },
+        {
+          "name": "qkd",
+          "actual": 1427.323005096615,
+          "expected": 1425.92,
+          "tolerance": 114.07360000000001,
+          "pass": true,
+          "relativeErrorPct": 0.09839297412301067
+        },
+        {
+          "name": "qph",
+          "actual": 19.224192957513424,
+          "expected": 19.35,
+          "tolerance": 1.548,
+          "pass": true,
+          "relativeErrorPct": -0.6501655942458802
+        },
+        {
+          "name": "qmh",
+          "actual": 54.92118497051547,
+          "expected": 54,
+          "tolerance": 4.32,
+          "pass": true,
+          "relativeErrorPct": 1.705898093547165
+        },
+        {
+          "name": "COP",
+          "actual": 2.612070984219191,
+          "expected": 2.62,
+          "tolerance": 0.0786,
+          "pass": true,
+          "relativeErrorPct": -0.3026341901072121
+        },
+        {
+          "name": "T_out",
+          "actual": 136.4352949093253,
+          "expected": 136,
+          "tolerance": 5,
+          "pass": true,
+          "relativeErrorPct": 0.3200697862686083
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 26
+    },
+    {
+      "id": 5,
+      "title": "OTH 05 — Two-stage compression and throttling with separator and mixer",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 05 — Two-stage compression and throttling with separator and mixer",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. Basis: 1 kg/s in high-pressure stage. Mixer enthalpy from mass and energy conservation. Split and mix edges represent topology, not independent physical single-stream transformations.",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-40",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PS",
+            "a": "sqrt(p1*p7)",
+            "b": "s1"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "PT",
+            "a": "p2",
+            "b": "26"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "PQ",
+            "a": "p2",
+            "b": "1"
+          },
+          {
+            "id": 5,
+            "label": "5",
+            "pair": "PH",
+            "a": "p2",
+            "b": "x9*h4+(1-x9)*h3"
+          },
+          {
+            "id": 6,
+            "label": "6",
+            "pair": "PS",
+            "a": "p7",
+            "b": "s5"
+          },
+          {
+            "id": 7,
+            "label": "7",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 8,
+            "label": "8",
+            "pair": "PT",
+            "a": "p7",
+            "b": "26"
+          },
+          {
+            "id": 9,
+            "label": "9",
+            "pair": "PH",
+            "a": "p2",
+            "b": "h8"
+          },
+          {
+            "id": 10,
+            "label": "10",
+            "pair": "PQ",
+            "a": "p2",
+            "b": "0"
+          },
+          {
+            "id": 11,
+            "label": "11",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h10"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 5
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 6
+          },
+          {
+            "a": 6,
+            "b": 7
+          },
+          {
+            "a": 7,
+            "b": 8
+          },
+          {
+            "a": 8,
+            "b": 9
+          },
+          {
+            "a": 9,
+            "b": 4
+          },
+          {
+            "a": 9,
+            "b": 10
+          },
+          {
+            "a": 10,
+            "b": 11
+          },
+          {
+            "a": 11,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "a",
+            "expr": "1-x9",
+            "unit": "–"
+          },
+          {
+            "name": "q0",
+            "expr": "a*(h1-h11)",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qkd",
+            "expr": "h6-h7",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qph",
+            "expr": "h7-h8",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "a*(h2-h1)+(h6-h5)",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          },
+          {
+            "name": "T_out",
+            "expr": "t6",
+            "unit": "°C"
+          }
+        ]
+      },
+      "status": "REVIEW",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-40",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -40,
+          "h_kJkg": 1408.1361095960415,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 1.5537630980820314,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PS",
+          "a": "sqrt(p1*p7)",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": 50.00171938524937,
+          "h_kJkg": 1592.0714520163565,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 0.5336656786774258,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "PT",
+          "a": "p2",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355803273,
+          "T_C": 26,
+          "h_kJkg": 1537.150267045841,
+          "s_kJkgK": 6.067509894332764,
+          "v_m3kg": 0.4899421621839539,
+          "x": null
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "PQ",
+          "a": "p2",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 1450.11168033646,
+          "s_kJkgK": 5.7571067247388985,
+          "v_m3kg": 0.42042126877580666,
+          "x": 1
+        },
+        {
+          "id": 5,
+          "label": "5",
+          "pair": "PH",
+          "a": "p2",
+          "b": "x9*h4+(1-x9)*h3",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": 21.1199289742043,
+          "h_kJkg": 1525.8132019035122,
+          "s_kJkgK": 6.029299404007676,
+          "v_m3kg": 0.48087750820361386,
+          "x": null
+        },
+        {
+          "id": 6,
+          "label": "6",
+          "pair": "PS",
+          "a": "p7",
+          "b": "s5",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 130.15505886172338,
+          "h_kJkg": 1753.3655302772238,
+          "s_kJkgK": 6.029299404007676,
+          "v_m3kg": 0.16207137409451872,
+          "x": null
+        },
+        {
+          "id": 7,
+          "label": "7",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 8,
+          "label": "8",
+          "pair": "PT",
+          "a": "p7",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629800473,
+          "T_C": 26,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.4235910146325814,
+          "v_m3kg": 0.001662278541599981,
+          "x": null
+        },
+        {
+          "id": 9,
+          "label": "9",
+          "pair": "PH",
+          "a": "p2",
+          "b": "h8",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.4693128369619786,
+          "v_m3kg": 0.056094848270860045,
+          "x": 0.13025332293345604
+        },
+        {
+          "id": 10,
+          "label": "10",
+          "pair": "PQ",
+          "a": "p2",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 153.45458293740387,
+          "s_kJkgK": 0.8271725256929585,
+          "v_m3kg": 0.0015332981614939194,
+          "x": 0
+        },
+        {
+          "id": 11,
+          "label": "11",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h10",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -39.99999999999994,
+          "h_kJkg": 153.45458293740387,
+          "s_kJkgK": 0.8626943862679832,
+          "v_m3kg": 0.15175635425203265,
+          "x": 0.09682750063196267
+        }
+      ],
+      "results": [
+        {
+          "name": "a",
+          "expression": "1-x9",
+          "unit": "–",
+          "value": 0.869746677066544,
+          "error": ""
+        },
+        {
+          "name": "q0",
+          "expression": "a*(h1-h11)",
+          "unit": "kJ/kg",
+          "value": 1091.2550885881285,
+          "error": ""
+        },
+        {
+          "name": "qkd",
+          "expression": "h6-h7",
+          "unit": "kJ/kg",
+          "value": 1411.7928587408296,
+          "error": ""
+        },
+        {
+          "name": "qph",
+          "expression": "h7-h8",
+          "unit": "kJ/kg",
+          "value": 19.224192957513424,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "a*(h2-h1)+(h6-h5)",
+          "unit": "kJ/kg",
+          "value": 387.52948123887745,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 2.8159279265658417,
+          "error": ""
+        },
+        {
+          "name": "T_out",
+          "expression": "t6",
+          "unit": "°C",
+          "value": 130.15505886172338,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 49,
+          "kind": "Desuperheating"
+        },
+        {
+          "from": "3",
+          "to": "5",
+          "points": 49,
+          "kind": "Desuperheating"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "points": 49,
+          "kind": "Superheating"
+        },
+        {
+          "from": "5",
+          "to": "6",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "6",
+          "to": "7",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "7",
+          "to": "8",
+          "points": 49,
+          "kind": "Subcooling"
+        },
+        {
+          "from": "8",
+          "to": "9",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "9",
+          "to": "4",
+          "points": 49,
+          "kind": "Evaporation"
+        },
+        {
+          "from": "9",
+          "to": "10",
+          "points": 49,
+          "kind": "Condensation"
+        },
+        {
+          "from": "10",
+          "to": "11",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "11",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -40,
+          "expected": -40,
+          "tolerance": 0.004,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 2 input s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "tolerance": 0.000624412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 input p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 3 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 4 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 4 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 5 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 5 input h",
+          "actual": 1525.8132019035122,
+          "expected": 1525.8132019035124,
+          "tolerance": 0.15258132019035126,
+          "pass": true
+        },
+        {
+          "name": "State 6 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 6 input s",
+          "actual": 6.029299404007676,
+          "expected": 6.029299404007676,
+          "tolerance": 0.0006029299404007677,
+          "pass": true
+        },
+        {
+          "name": "State 7 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 7 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 8 input p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 8 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 9 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 9 input h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "tolerance": 0.03223484785788809,
+          "pass": true
+        },
+        {
+          "name": "State 10 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 10 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 11 input p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 11 input h",
+          "actual": 153.45458293740387,
+          "expected": 153.45458293740387,
+          "tolerance": 0.015345458293740387,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 2.8159279265658417,
+          "expected": 2.8159279265658417,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        },
+        {
+          "name": "Separator mass balance",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 1e-8,
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        5,
+        6
+      ],
+      "referenceComparison": [
+        {
+          "name": "a",
+          "actual": 0.869746677066544,
+          "expected": 0.87,
+          "tolerance": 0.02,
+          "pass": true,
+          "relativeErrorPct": -0.02911757855816494
+        },
+        {
+          "name": "q0",
+          "actual": 1091.2550885881285,
+          "expected": 1091.3,
+          "tolerance": 87.304,
+          "pass": true,
+          "relativeErrorPct": -0.004115404734853231
+        },
+        {
+          "name": "w",
+          "actual": 387.52948123887745,
+          "expected": 383.11,
+          "tolerance": 30.6488,
+          "pass": true,
+          "relativeErrorPct": 1.1535802351485052
+        },
+        {
+          "name": "qkd",
+          "actual": 1411.7928587408296,
+          "expected": 1407.92,
+          "tolerance": 112.6336,
+          "pass": true,
+          "relativeErrorPct": 0.2750766194691135
+        },
+        {
+          "name": "qph",
+          "actual": 19.224192957513424,
+          "expected": 19.35,
+          "tolerance": 1.548,
+          "pass": true,
+          "relativeErrorPct": -0.6501655942458802
+        },
+        {
+          "name": "COP",
+          "actual": 2.8159279265658417,
+          "expected": 2.85,
+          "tolerance": 0.08549999999999999,
+          "pass": true,
+          "relativeErrorPct": -1.1955113485669617
+        },
+        {
+          "name": "T_out",
+          "actual": 130.15505886172338,
+          "expected": 123,
+          "tolerance": 5,
+          "pass": false,
+          "relativeErrorPct": 5.817121025791362
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 35
+    },
+    {
+      "id": 6,
+      "title": "OTH 06 — Flash intercooler with complete intercooling",
+      "project": {
+        "app": "Ciklon",
+        "format": 1,
+        "title": "OTH 06 — Flash intercooler with complete intercooling",
+        "fluid": "R717",
+        "ref": "IIR",
+        "unit": "bar",
+        "note": "Reference: OTH – Levokretni ciklusi; handwritten solutions. Ideal isentropic compression; neglect pressure loss. Results use CoolProp, not hand-chart readings. Basis: high-stage mass flow = 1 kg/s. Same state definitions as built-in example. g is additional evaporated mass fraction.",
+        "states": [
+          {
+            "id": 1,
+            "label": "1",
+            "pair": "TQ",
+            "a": "-40",
+            "b": "1"
+          },
+          {
+            "id": 2,
+            "label": "2",
+            "pair": "PS",
+            "a": "sqrt(p1*p6)",
+            "b": "s1"
+          },
+          {
+            "id": 3,
+            "label": "3",
+            "pair": "PT",
+            "a": "p2",
+            "b": "26"
+          },
+          {
+            "id": 4,
+            "label": "4",
+            "pair": "PQ",
+            "a": "p2",
+            "b": "1"
+          },
+          {
+            "id": 5,
+            "label": "5",
+            "pair": "PS",
+            "a": "p6",
+            "b": "s4"
+          },
+          {
+            "id": 6,
+            "label": "6",
+            "pair": "TQ",
+            "a": "30",
+            "b": "0"
+          },
+          {
+            "id": 7,
+            "label": "7",
+            "pair": "PT",
+            "a": "p6",
+            "b": "26"
+          },
+          {
+            "id": 8,
+            "label": "8",
+            "pair": "PH",
+            "a": "p2",
+            "b": "h7"
+          },
+          {
+            "id": 9,
+            "label": "9",
+            "pair": "PQ",
+            "a": "p2",
+            "b": "0"
+          },
+          {
+            "id": 10,
+            "label": "10",
+            "pair": "PH",
+            "a": "p1",
+            "b": "h9"
+          }
+        ],
+        "conns": [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 2,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 4
+          },
+          {
+            "a": 4,
+            "b": 5
+          },
+          {
+            "a": 5,
+            "b": 6
+          },
+          {
+            "a": 6,
+            "b": 7
+          },
+          {
+            "a": 7,
+            "b": 8
+          },
+          {
+            "a": 8,
+            "b": 4
+          },
+          {
+            "a": 8,
+            "b": 9
+          },
+          {
+            "a": 9,
+            "b": 10
+          },
+          {
+            "a": 10,
+            "b": 1
+          }
+        ],
+        "isobars": [],
+        "results": [
+          {
+            "name": "g",
+            "expr": "(h3-h4)/(h3-h9)*(1-x8)",
+            "unit": "–"
+          },
+          {
+            "name": "a",
+            "expr": "1-x8-g",
+            "unit": "–"
+          },
+          {
+            "name": "q0",
+            "expr": "a*(h1-h10)",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "qkd",
+            "expr": "h5-h6",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "w",
+            "expr": "a*(h2-h1)+(h5-h4)",
+            "unit": "kJ/kg"
+          },
+          {
+            "name": "COP",
+            "expr": "q0/w",
+            "unit": ""
+          },
+          {
+            "name": "T_out",
+            "expr": "t5",
+            "unit": "°C"
+          }
+        ]
+      },
+      "status": "PASS",
+      "states": [
+        {
+          "id": 1,
+          "label": "1",
+          "pair": "TQ",
+          "a": "-40",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -40,
+          "h_kJkg": 1408.1361095960415,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 1.5537630980820314,
+          "x": 1
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "pair": "PS",
+          "a": "sqrt(p1*p6)",
+          "b": "s1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": 50.00171938524937,
+          "h_kJkg": 1592.0714520163565,
+          "s_kJkgK": 6.24412919930096,
+          "v_m3kg": 0.5336656786774258,
+          "x": null
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "pair": "PT",
+          "a": "p2",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355803273,
+          "T_C": 26,
+          "h_kJkg": 1537.150267045841,
+          "s_kJkgK": 6.067509894332764,
+          "v_m3kg": 0.4899421621839539,
+          "x": null
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "pair": "PQ",
+          "a": "p2",
+          "b": "1",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 1450.11168033646,
+          "s_kJkgK": 5.7571067247388985,
+          "v_m3kg": 0.42042126877580666,
+          "x": 1
+        },
+        {
+          "id": 5,
+          "label": "5",
+          "pair": "PS",
+          "a": "p6",
+          "b": "s4",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 88.54231513657686,
+          "h_kJkg": 1649.3814102006015,
+          "s_kJkgK": 5.757106724738902,
+          "v_m3kg": 0.14223279290668012,
+          "x": null
+        },
+        {
+          "id": 6,
+          "label": "6",
+          "pair": "TQ",
+          "a": "30",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629795277,
+          "T_C": 30,
+          "h_kJkg": 341.5726715363943,
+          "s_kJkgK": 1.4874273232637334,
+          "v_m3kg": 0.0016796438816787252,
+          "x": 0
+        },
+        {
+          "id": 7,
+          "label": "7",
+          "pair": "PT",
+          "a": "p6",
+          "b": "26",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 1166.5360629800473,
+          "T_C": 26,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.4235910146325814,
+          "v_m3kg": 0.001662278541599981,
+          "x": null
+        },
+        {
+          "id": 8,
+          "label": "8",
+          "pair": "PH",
+          "a": "p2",
+          "b": "h7",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 322.3484785788809,
+          "s_kJkgK": 1.4693128369619786,
+          "v_m3kg": 0.056094848270860045,
+          "x": 0.13025332293345604
+        },
+        {
+          "id": 9,
+          "label": "9",
+          "pair": "PQ",
+          "a": "p2",
+          "b": "0",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 289.07230355806684,
+          "T_C": -10.132879477378992,
+          "h_kJkg": 153.45458293740387,
+          "s_kJkgK": 0.8271725256929585,
+          "v_m3kg": 0.0015332981614939194,
+          "x": 0
+        },
+        {
+          "id": 10,
+          "label": "10",
+          "pair": "PH",
+          "a": "p1",
+          "b": "h9",
+          "status": "ok",
+          "message": "",
+          "p_kPa": 71.63327336056275,
+          "T_C": -39.99999999999994,
+          "h_kJkg": 153.45458293740387,
+          "s_kJkgK": 0.8626943862679832,
+          "v_m3kg": 0.15175635425203265,
+          "x": 0.09682750063196267
+        }
+      ],
+      "results": [
+        {
+          "name": "g",
+          "expression": "(h3-h4)/(h3-h9)*(1-x8)",
+          "unit": "–",
+          "value": 0.054709660828225724,
+          "error": ""
+        },
+        {
+          "name": "a",
+          "expression": "1-x8-g",
+          "unit": "–",
+          "value": 0.8150370162383183,
+          "error": ""
+        },
+        {
+          "name": "q0",
+          "expression": "a*(h1-h10)",
+          "unit": "kJ/kg",
+          "value": 1022.6118878171941,
+          "error": ""
+        },
+        {
+          "name": "qkd",
+          "expression": "h5-h6",
+          "unit": "kJ/kg",
+          "value": 1307.8087386642073,
+          "error": ""
+        },
+        {
+          "name": "w",
+          "expression": "a*(h2-h1)+(h5-h4)",
+          "unit": "kJ/kg",
+          "value": 349.1838425311684,
+          "error": ""
+        },
+        {
+          "name": "COP",
+          "expression": "q0/w",
+          "unit": "",
+          "value": 2.928577337383287,
+          "error": ""
+        },
+        {
+          "name": "T_out",
+          "expression": "t5",
+          "unit": "°C",
+          "value": 88.54231513657686,
+          "error": ""
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "points": 49,
+          "kind": "Desuperheating"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "points": 49,
+          "kind": "Desuperheating"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "points": 49,
+          "kind": "Isentropic compression"
+        },
+        {
+          "from": "5",
+          "to": "6",
+          "points": 50,
+          "kind": "Desuperheating + condensation"
+        },
+        {
+          "from": "6",
+          "to": "7",
+          "points": 49,
+          "kind": "Subcooling"
+        },
+        {
+          "from": "7",
+          "to": "8",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "8",
+          "to": "4",
+          "points": 49,
+          "kind": "Evaporation"
+        },
+        {
+          "from": "8",
+          "to": "9",
+          "points": 49,
+          "kind": "Condensation"
+        },
+        {
+          "from": "9",
+          "to": "10",
+          "points": 49,
+          "kind": "Throttling"
+        },
+        {
+          "from": "10",
+          "to": "1",
+          "points": 49,
+          "kind": "Evaporation"
+        }
+      ],
+      "saturationPoints": 170,
+      "checks": [
+        {
+          "name": "All states solved and physical",
+          "pass": true
+        },
+        {
+          "name": "All result formulas finite",
+          "pass": true
+        },
+        {
+          "name": "State 1 input T",
+          "actual": -40,
+          "expected": -40,
+          "tolerance": 0.004,
+          "pass": true
+        },
+        {
+          "name": "State 1 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 2 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 2 input s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "tolerance": 0.000624412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 input p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 3 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 4 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 4 input x",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 5 input p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 5 input s",
+          "actual": 5.757106724738902,
+          "expected": 5.7571067247388985,
+          "tolerance": 0.0005757106724738898,
+          "pass": true
+        },
+        {
+          "name": "State 6 input T",
+          "actual": 30,
+          "expected": 30,
+          "tolerance": 0.003,
+          "pass": true
+        },
+        {
+          "name": "State 6 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 7 input p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "tolerance": 0.0011665360629795278,
+          "pass": true
+        },
+        {
+          "name": "State 7 input T",
+          "actual": 26,
+          "expected": 26,
+          "tolerance": 0.0026000000000000003,
+          "pass": true
+        },
+        {
+          "name": "State 8 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 8 input h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "tolerance": 0.03223484785788809,
+          "pass": true
+        },
+        {
+          "name": "State 9 input p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "tolerance": 0.0002890723035580669,
+          "pass": true
+        },
+        {
+          "name": "State 9 input x",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.000001,
+          "pass": true
+        },
+        {
+          "name": "State 10 input p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "name": "State 10 input h",
+          "actual": 153.45458293740387,
+          "expected": 153.45458293740387,
+          "tolerance": 0.015345458293740387,
+          "pass": true
+        },
+        {
+          "name": "Positive refrigeration effect, compression work and COP",
+          "pass": true
+        },
+        {
+          "name": "COP identity",
+          "actual": 2.928577337383287,
+          "expected": 2.928577337383287,
+          "tolerance": 1e-9,
+          "pass": true
+        },
+        {
+          "name": "Whole-cycle energy balance (kJ/kg of reference flow)",
+          "actual": 0,
+          "expected": 0,
+          "tolerance": 0.02,
+          "pass": true
+        },
+        {
+          "name": "Flash tank mass balance",
+          "actual": 1,
+          "expected": 1,
+          "tolerance": 1e-8,
+          "pass": true
+        },
+        {
+          "name": "Physical mass fractions",
+          "pass": true
+        }
+      ],
+      "referencePages": [
+        7,
+        8
+      ],
+      "referenceComparison": [
+        {
+          "name": "g",
+          "actual": 0.054709660828225724,
+          "expected": 0.053876,
+          "tolerance": 0.01,
+          "pass": true,
+          "relativeErrorPct": 1.5473695675731756
+        },
+        {
+          "name": "q0",
+          "actual": 1022.6118878171941,
+          "expected": 1023.73,
+          "tolerance": 81.89840000000001,
+          "pass": true,
+          "relativeErrorPct": -0.10921944094692257
+        },
+        {
+          "name": "w",
+          "actual": 349.1838425311684,
+          "expected": 345.78,
+          "tolerance": 27.662399999999998,
+          "pass": true,
+          "relativeErrorPct": 0.9843954338505514
+        },
+        {
+          "name": "qkd",
+          "actual": 1307.8087386642073,
+          "expected": 1305.92,
+          "tolerance": 104.4736,
+          "pass": true,
+          "relativeErrorPct": 0.14462897146894657
+        },
+        {
+          "name": "COP",
+          "actual": 2.928577337383287,
+          "expected": 2.96,
+          "tolerance": 0.08879999999999999,
+          "pass": true,
+          "relativeErrorPct": -1.0615764397538214
+        },
+        {
+          "name": "T_out",
+          "actual": 88.54231513657686,
+          "expected": 88,
+          "tolerance": 5,
+          "pass": true,
+          "relativeErrorPct": 0.6162672006555231
+        }
+      ],
+      "pathReview": false,
+      "durationMs": 30
+    }
+  ],
+  "systemEditorChecks": [
+    {
+      "name": "Blank new system and component library",
+      "pass": true
+    },
+    {
+      "name": "Single-stage template renders connected components and streams",
+      "pass": true
+    },
+    {
+      "name": "Delete, undo, redo, and port-to-port reconnection",
+      "pass": true
+    },
+    {
+      "name": "Inspector changes orientation and component specification",
+      "pass": true
+    },
+    {
+      "name": "Flash template and integrated JSON round trip",
+      "pass": true
+    },
+    {
+      "name": "Cycle analysis remains independently available",
+      "pass": true
+    }
+  ],
+  "compilerChecks": [
+    {
+      "name": "System-first ideal ammonia loop reproduces OTH 01 (iteration 08 baseline)",
+      "pass": true,
+      "detail": {
+        "COP": 5.5874440222533766,
+        "q0": 1108.7013726099835,
+        "w": 198.42728950738592,
+        "checks": [
+          {
+            "name": "State 1",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "State 2",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "State 3",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "State 4",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula q0",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula w",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula qc",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula COP",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula T_out",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Formula balance",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Positive pressure lift",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Equal high- and low-side pressures",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Positive cooling, compressor work and heat rejection",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Throttle enthalpy equality",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Cycle energy balance",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Compression entropy",
+            "pass": true,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "External subcooler system reproduces OTH 02 (iteration 08 baseline)",
+      "pass": true,
+      "detail": {
+        "COP": 5.828276416094469,
+        "q0": 1156.4890917454468,
+        "w": 198.42728950738592,
+        "qsub": 47.78771913546325
+      }
+    },
+    {
+      "name": "Real R134a compressor matches built-in cycle-first example",
+      "pass": true,
+      "detail": {
+        "COP": 3.1959645544324298,
+        "q0": 147.93340362326944,
+        "w": 46.28756079853986,
+        "expected": {
+          "COP": 3.19596455428983,
+          "q0": 147.93340362326944,
+          "w": 46.28756080060515
+        }
+      }
+    },
+    {
+      "name": "Known mass flow creates cooling and compressor power results",
+      "pass": true,
+      "detail": {
+        "Q0_kW": 554.3506863049918,
+        "W_kW": 99.21364475369296
+      }
+    },
+    {
+      "name": "Inconsistent known pressure rejects preflight without replacing the cycle",
+      "pass": true,
+      "detail": {
+        "error": "S1 · p_kPa · expected 1, got 1166.53606298",
+        "COP": 5.5874440222533766
+      }
+    },
+    {
+      "name": "Blank, open, and flash systems cannot produce a fake cycle",
+      "pass": true
+    },
+    {
+      "name": "Compiled graph and state mapping round trip, layout edits stay valid, physics edits mark stale",
+      "pass": true
+    }
+  ],
+  "finishedAt": "2026-12-15T19:51:49.075Z",
+  "browserErrors": [],
+  "summary": {
+    "PASS": 2,
+    "REVIEW": 4,
+    "FAIL": 0,
+    "BLOCKED": 0
+  }
+}

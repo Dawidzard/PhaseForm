@@ -1,0 +1,59 @@
+{
+  "method": "Production expression evaluator and dependency solver with a test-only oracle matching exact recorded CoolProp states, not a fresh CoolProp engine.",
+  "cases": [
+    {
+      "id": 1,
+      "pass": true,
+      "queries": 4,
+      "states": 4,
+      "formulas": 6,
+      "COP": 5.5874440222533766,
+      "checks": 16
+    },
+    {
+      "id": 2,
+      "pass": true,
+      "queries": 5,
+      "states": 5,
+      "formulas": 7,
+      "COP": 5.828276416094469,
+      "checks": 19
+    },
+    {
+      "id": 3,
+      "pass": true,
+      "queries": 7,
+      "states": 7,
+      "formulas": 10,
+      "COP": 5.147221868210168,
+      "checks": 31
+    },
+    {
+      "id": 4,
+      "pass": true,
+      "queries": 7,
+      "states": 7,
+      "formulas": 8,
+      "COP": 2.612070984219191,
+      "checks": 32
+    },
+    {
+      "id": 5,
+      "pass": true,
+      "queries": 11,
+      "states": 11,
+      "formulas": 22,
+      "COP": 2.8159279265658417,
+      "checks": 71
+    },
+    {
+      "id": 6,
+      "pass": true,
+      "queries": 10,
+      "states": 10,
+      "formulas": 21,
+      "COP": 2.928577337383287,
+      "checks": 69
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "method": "Exact production mapping and freshness functions with generated projects; DOM interaction covered separately in browser runner.",
+  "tests": [
+    {
+      "system": "simple",
+      "pass": true,
+      "checks": 18
+    },
+    {
+      "system": "subcooled",
+      "pass": true,
+      "checks": 21
+    },
+    {
+      "system": "ihx",
+      "pass": true,
+      "checks": 24
+    },
+    {
+      "system": "two-stage",
+      "pass": true,
+      "checks": 27
+    },
+    {
+      "system": "flash",
+      "pass": true,
+      "checks": 41
+    },
+    {
+      "system": "flash_complete",
+      "pass": true,
+      "checks": 38
+    }
+  ]
+}

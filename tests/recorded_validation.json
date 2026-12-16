@@ -1,0 +1,2703 @@
+{
+  "method": "Generated equations and physical checks evaluated on previously recorded real CoolProp 6.6 state values; not a fresh property calculation.",
+  "cases": [
+    {
+      "id": 1,
+      "kind": "Single-stage vapor compression",
+      "states": 4,
+      "streams": 4,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive pressure lift",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Equal high- and low-side pressures",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive cooling, compressor work and heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Throttle enthalpy equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Cycle energy balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Compression entropy",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -10,
+          "expected": -10,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 2 s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "pass": true
+        },
+        {
+          "name": "State 3 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 3 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 4 p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "pass": true
+        },
+        {
+          "name": "State 4 h",
+          "actual": 341.5726715363943,
+          "expected": 341.5726715363943,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "q0",
+          "generated": 1108.7013726099835,
+          "recorded": 1108.7013726099835,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 198.42728950738592,
+          "recorded": 198.42728950738592,
+          "pass": true
+        },
+        {
+          "name": "qkd",
+          "generated": 1307.1286621173695,
+          "recorded": 1307.1286621173695,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 5.5874440222533766,
+          "recorded": 5.5874440222533766,
+          "pass": true
+        },
+        {
+          "name": "T_out",
+          "generated": 88.27525131427143,
+          "recorded": 88.27525131427143,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1108.7013726099835,
+          "expected": 1108.34,
+          "tolerance": 88.6672,
+          "pass": true,
+          "relativeErrorPct": 0.03260485139791206
+        },
+        {
+          "name": "w",
+          "actual": 198.42728950738592,
+          "expected": 179.58,
+          "tolerance": 14.3664,
+          "pass": false,
+          "relativeErrorPct": 10.495205205137491
+        },
+        {
+          "name": "qkd",
+          "actual": 1307.1286621173695,
+          "expected": 1287.92,
+          "tolerance": 103.0336,
+          "pass": true,
+          "relativeErrorPct": 1.4914483910001697
+        },
+        {
+          "name": "COP",
+          "actual": 5.5874440222533766,
+          "expected": 6.172,
+          "tolerance": 0.18516,
+          "pass": false,
+          "relativeErrorPct": -9.471094908402838
+        },
+        {
+          "name": "T_out",
+          "actual": 88.27525131427143,
+          "expected": 82,
+          "tolerance": 5,
+          "pass": false,
+          "relativeErrorPct": 7.65274550520906
+        }
+      ],
+      "referenceStatus": "REVIEW",
+      "values": {
+        "h1": 1450.274044146378,
+        "t1": -10,
+        "p1": 2.906395163892964,
+        "s1": 5.7552257675458875,
+        "x1": 1,
+        "h2": 1648.7013336537639,
+        "t2": 88.27525131427143,
+        "p2": 11.665360629795277,
+        "s2": 5.755225767545888,
+        "x2": null,
+        "h3": 341.5726715363943,
+        "t3": 30,
+        "p3": 11.665360629795277,
+        "s3": 1.4874273232637334,
+        "x3": 0,
+        "h4": 341.5726715363943,
+        "t4": -10,
+        "p4": 2.906395163892964,
+        "s4": 1.5420341558795976,
+        "x4": 0.14466072661096463,
+        "q0": 1108.7013726099835,
+        "w": 198.42728950738592,
+        "qc": 1307.1286621173695,
+        "COP": 5.5874440222533766,
+        "T_out": 88.27525131427143,
+        "balance": 0
+      }
+    },
+    {
+      "id": 2,
+      "kind": "Single-stage with external subcooler",
+      "states": 5,
+      "streams": 5,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qsub",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive pressure lift",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Equal high- and low-side pressures",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive cooling, compressor work and heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Throttle enthalpy equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Cycle energy balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "External subcooler extracts heat",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -10,
+          "expected": -10,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 2 s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "pass": true
+        },
+        {
+          "name": "State 3 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 3 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 4 p",
+          "actual": 11.665360629795863,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 4 t",
+          "actual": 20,
+          "expected": 20,
+          "pass": true
+        },
+        {
+          "name": "State 5 p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "pass": true
+        },
+        {
+          "name": "State 5 h",
+          "actual": 293.78495240093105,
+          "expected": 293.78495240093105,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "q0",
+          "generated": 1156.4890917454468,
+          "recorded": 1156.4890917454468,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 198.42728950738592,
+          "recorded": 198.42728950738592,
+          "pass": true
+        },
+        {
+          "name": "qkd",
+          "generated": 1307.1286621173695,
+          "recorded": 1307.1286621173695,
+          "pass": true
+        },
+        {
+          "name": "qph",
+          "generated": 47.78771913546325,
+          "recorded": 47.78771913546325,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 5.828276416094469,
+          "recorded": 5.828276416094469,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1156.4890917454468,
+          "expected": 1156.46,
+          "tolerance": 92.5168,
+          "pass": true,
+          "relativeErrorPct": 0.0025155859646463323
+        },
+        {
+          "name": "w",
+          "actual": 198.42728950738592,
+          "expected": 179.58,
+          "tolerance": 14.3664,
+          "pass": false,
+          "relativeErrorPct": 10.495205205137491
+        },
+        {
+          "name": "qph",
+          "actual": 47.78771913546325,
+          "expected": 48.12,
+          "tolerance": 3.8495999999999997,
+          "pass": true,
+          "relativeErrorPct": -0.6905254873997273
+        },
+        {
+          "name": "COP",
+          "actual": 5.828276416094469,
+          "expected": 6.44,
+          "tolerance": 0.1932,
+          "pass": false,
+          "relativeErrorPct": -9.498813414682166
+        }
+      ],
+      "referenceStatus": "REVIEW",
+      "values": {
+        "h1": 1450.274044146378,
+        "t1": -10,
+        "p1": 2.906395163892964,
+        "s1": 5.7552257675458875,
+        "x1": 1,
+        "h2": 1648.7013336537639,
+        "t2": 88.27525131427143,
+        "p2": 11.665360629795277,
+        "s2": 5.755225767545888,
+        "x2": null,
+        "h3": 341.5726715363943,
+        "t3": 30,
+        "p3": 11.665360629795277,
+        "s3": 1.4874273232637334,
+        "x3": 0,
+        "h4": 293.78495240093105,
+        "t4": 20,
+        "p4": 11.665360629795863,
+        "s4": 1.3271399589810302,
+        "x4": null,
+        "h5": 293.78495240093105,
+        "t5": -10,
+        "p5": 2.906395163892964,
+        "s5": 1.3604353752014164,
+        "x5": 0.10779352866926491,
+        "q0": 1156.4890917454468,
+        "w": 198.42728950738592,
+        "qc": 1307.1286621173695,
+        "qsub": 47.78771913546325,
+        "COP": 5.828276416094469,
+        "T_out": 88.27525131427143,
+        "balance": 0
+      }
+    },
+    {
+      "id": 3,
+      "kind": "Single-stage with internal heat exchanger",
+      "states": 7,
+      "streams": 6,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2ref",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qHX",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP_ref",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula delta_COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula drop_pct",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "exchanger C3 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C2 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C2 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "exchanger C3 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C4 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C5 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C5 refrigeration effect",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "HX energy balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "HX direction and temperature approach",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive COP and refrigeration",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Whole-loop energy balance",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -10,
+          "expected": -10,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 2.9063951638927743,
+          "expected": 2.906395163892964,
+          "pass": true
+        },
+        {
+          "name": "State 2 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 3 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 3 s",
+          "actual": 6.095305524533946,
+          "expected": 6.095305524533946,
+          "pass": true
+        },
+        {
+          "name": "State 4 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 4 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 5 p",
+          "actual": 11.665360629794803,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 5 h",
+          "actual": 245.55449377699173,
+          "expected": 245.5544937769895,
+          "pass": true
+        },
+        {
+          "name": "State 6 p",
+          "actual": 2.906395163892964,
+          "expected": 2.906395163892964,
+          "pass": true
+        },
+        {
+          "name": "State 6 h",
+          "actual": 245.55449377699173,
+          "expected": 245.55449377699173,
+          "pass": true
+        },
+        {
+          "name": "State 2ref p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 2ref s",
+          "actual": 5.755225767545888,
+          "expected": 5.7552257675458875,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "q0",
+          "generated": 1204.7195503693863,
+          "recorded": 1204.7195503693863,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 234.05238422106345,
+          "recorded": 234.05238422106345,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 5.147221868210168,
+          "recorded": 5.147221868210168,
+          "pass": true
+        },
+        {
+          "name": "COP_ref",
+          "generated": 5.5874440222533766,
+          "recorded": 5.5874440222533766,
+          "pass": true
+        },
+        {
+          "name": "delta_COP",
+          "generated": 0.44022215404320875,
+          "recorded": 0.44022215404320875,
+          "pass": true
+        },
+        {
+          "name": "drop_pct",
+          "generated": 7.878775201861804,
+          "recorded": 7.878775201861804,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1204.7195503693863,
+          "expected": 1207.92,
+          "tolerance": 96.6336,
+          "pass": true,
+          "relativeErrorPct": -0.2649554300461765
+        },
+        {
+          "name": "w",
+          "actual": 234.05238422106345,
+          "expected": 220,
+          "tolerance": 17.6,
+          "pass": true,
+          "relativeErrorPct": 6.387447373210659
+        },
+        {
+          "name": "COP",
+          "actual": 5.147221868210168,
+          "expected": 5.49,
+          "tolerance": 0.1647,
+          "pass": false,
+          "relativeErrorPct": -6.2436818176654345
+        },
+        {
+          "name": "COP_ref",
+          "actual": 5.5874440222533766,
+          "expected": 6.17,
+          "tolerance": 0.1851,
+          "pass": false,
+          "relativeErrorPct": -9.441750044515775
+        },
+        {
+          "name": "delta_COP",
+          "actual": 0.44022215404320875,
+          "expected": 0.68,
+          "tolerance": 0.2,
+          "pass": false,
+          "relativeErrorPct": -35.26144793482224
+        },
+        {
+          "name": "drop_pct",
+          "actual": 7.878775201861804,
+          "expected": 11,
+          "tolerance": 3,
+          "pass": false,
+          "relativeErrorPct": -28.37477089216542
+        }
+      ],
+      "referenceStatus": "REVIEW",
+      "values": {
+        "h1": 1450.274044146378,
+        "t1": -10,
+        "p1": 2.906395163892964,
+        "s1": 5.7552257675458875,
+        "x1": 1,
+        "h2": 1546.2922219057828,
+        "t2": 30,
+        "p2": 2.9063951638927743,
+        "s2": 6.095305524533946,
+        "x2": null,
+        "h3": 1780.3446061268462,
+        "t3": 141.06697988576946,
+        "p3": 11.665360629795277,
+        "s3": 6.095305524533946,
+        "x3": null,
+        "h4": 341.5726715363943,
+        "t4": 30,
+        "p4": 11.665360629795277,
+        "s4": 1.4874273232637334,
+        "x4": 0,
+        "h5": 245.55449377699173,
+        "t5": 9.731644224862748,
+        "p5": 11.665360629794803,
+        "s5": 1.1596723748934679,
+        "x5": null,
+        "h6": 245.55449377699173,
+        "t6": -10,
+        "p6": 2.906395163892964,
+        "s6": 1.1771541339932108,
+        "x6": 0.07058476673050594,
+        "h2ref": 1648.7013336537639,
+        "t2ref": 88.27525131427143,
+        "p2ref": 11.665360629795277,
+        "s2ref": 5.755225767545888,
+        "x2ref": null,
+        "q0": 1204.7195503693863,
+        "w": 234.05238422106345,
+        "qc": 1438.771934590452,
+        "qHX": 96.01817775940256,
+        "COP": 5.147221868210168,
+        "T_out": 141.06697988576946,
+        "balance": -2.2737367544323206e-12,
+        "COP_ref": 5.5874440222533766,
+        "delta_COP": 0.44022215404320875,
+        "drop_pct": 7.878775201861804
+      }
+    },
+    {
+      "id": 4,
+      "kind": "Two-stage series refrigeration",
+      "states": 7,
+      "streams": 7,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qsub",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qic",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C1 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C2 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C2 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C3 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C3 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C3 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C4 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C4 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C5 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C5 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C6 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C7 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C7 refrigeration effect",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive COP and refrigeration",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Whole-loop energy balance",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -40,
+          "expected": -40,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 2 s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 3 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 4 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 4 s",
+          "actual": 6.067509894332762,
+          "expected": 6.067509894332764,
+          "pass": true
+        },
+        {
+          "name": "State 5 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 5 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 6 p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 6 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 7 p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "pass": true
+        },
+        {
+          "name": "State 7 h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "q0",
+          "generated": 1085.7876310171605,
+          "recorded": 1085.7876310171605,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 415.6807520074833,
+          "recorded": 415.6807520074833,
+          "pass": true
+        },
+        {
+          "name": "qkd",
+          "generated": 1427.323005096615,
+          "recorded": 1427.323005096615,
+          "pass": true
+        },
+        {
+          "name": "qph",
+          "generated": 19.224192957513424,
+          "recorded": 19.224192957513424,
+          "pass": true
+        },
+        {
+          "name": "qmh",
+          "generated": 54.92118497051547,
+          "recorded": 54.92118497051547,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 2.612070984219191,
+          "recorded": 2.612070984219191,
+          "pass": true
+        },
+        {
+          "name": "T_out",
+          "generated": 136.4352949093253,
+          "recorded": 136.4352949093253,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "q0",
+          "actual": 1085.7876310171605,
+          "expected": 1085.68,
+          "tolerance": 86.85440000000001,
+          "pass": true,
+          "relativeErrorPct": 0.009913696223604478
+        },
+        {
+          "name": "w",
+          "actual": 415.6807520074833,
+          "expected": 413.59,
+          "tolerance": 33.087199999999996,
+          "pass": true,
+          "relativeErrorPct": 0.5055131911998191
+        },
+        {
+          "name": "qkd",
+          "actual": 1427.323005096615,
+          "expected": 1425.92,
+          "tolerance": 114.07360000000001,
+          "pass": true,
+          "relativeErrorPct": 0.09839297412301067
+        },
+        {
+          "name": "qph",
+          "actual": 19.224192957513424,
+          "expected": 19.35,
+          "tolerance": 1.548,
+          "pass": true,
+          "relativeErrorPct": -0.6501655942458802
+        },
+        {
+          "name": "qmh",
+          "actual": 54.92118497051547,
+          "expected": 54,
+          "tolerance": 4.32,
+          "pass": true,
+          "relativeErrorPct": 1.705898093547165
+        },
+        {
+          "name": "COP",
+          "actual": 2.612070984219191,
+          "expected": 2.62,
+          "tolerance": 0.0786,
+          "pass": true,
+          "relativeErrorPct": -0.3026341901072121
+        },
+        {
+          "name": "T_out",
+          "actual": 136.4352949093253,
+          "expected": 136,
+          "tolerance": 5,
+          "pass": true,
+          "relativeErrorPct": 0.3200697862686083
+        }
+      ],
+      "referenceStatus": "PASS",
+      "values": {
+        "h1": 1408.1361095960415,
+        "t1": -40,
+        "p1": 0.7163327336056275,
+        "s1": 6.24412919930096,
+        "x1": 1,
+        "h2": 1592.0714520163565,
+        "t2": 50.00171938524937,
+        "p2": 2.8907230355806686,
+        "s2": 6.24412919930096,
+        "x2": null,
+        "h3": 1537.150267045841,
+        "t3": 26,
+        "p3": 2.8907230355803275,
+        "s3": 6.067509894332764,
+        "x3": null,
+        "h4": 1768.8956766330093,
+        "t4": 136.4352949093253,
+        "p4": 11.665360629795277,
+        "s4": 6.067509894332762,
+        "x4": null,
+        "h5": 341.5726715363943,
+        "t5": 30,
+        "p5": 11.665360629795277,
+        "s5": 1.4874273232637334,
+        "x5": 0,
+        "h6": 322.3484785788809,
+        "t6": 26,
+        "p6": 11.665360629800473,
+        "s6": 1.4235910146325814,
+        "x6": null,
+        "h7": 322.3484785788809,
+        "t7": -39.99999999999994,
+        "p7": 0.7163327336056275,
+        "s7": 1.5870945391372824,
+        "x7": 0.218404425623239,
+        "q0": 1085.7876310171605,
+        "w": 415.6807520074833,
+        "qc": 1427.323005096615,
+        "qsub": 19.224192957513424,
+        "qic": 54.92118497051547,
+        "COP": 2.612070984219191,
+        "T_out": 136.4352949093253,
+        "balance": 0
+      }
+    },
+    {
+      "id": 5,
+      "kind": "Two-stage flash separator + mixer",
+      "states": 11,
+      "streams": 11,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 8",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 10",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 11",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula a",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula flash_balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula mix_balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qsub",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qic",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f8",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f10",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f11",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C3 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C3 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C6 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C6 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C7 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C7 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C8 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C10 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C1 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C1 refrigeration effect",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive COP and refrigeration",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Whole-loop energy balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Strictly ordered low/intermediate/high pressures",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Two-phase flash inlet",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive low-stage mass fraction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Flash energy conservation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Separator mass conservation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Mixer enthalpy conservation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 1 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 2 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 3 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 4 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 5 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 6 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 7 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 8 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 9 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 10 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 11 normalized flow",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -40,
+          "expected": -40,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 2 s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 3 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 4 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 4 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 5 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 5 h",
+          "actual": 1525.8132019035122,
+          "expected": 1525.8132019035124,
+          "pass": true
+        },
+        {
+          "name": "State 6 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 6 s",
+          "actual": 6.029299404007676,
+          "expected": 6.029299404007676,
+          "pass": true
+        },
+        {
+          "name": "State 7 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 7 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 8 p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 8 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 9 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 9 h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "pass": true
+        },
+        {
+          "name": "State 10 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 10 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 11 p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "pass": true
+        },
+        {
+          "name": "State 11 h",
+          "actual": 153.45458293740387,
+          "expected": 153.45458293740387,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "a",
+          "generated": 0.869746677066544,
+          "recorded": 0.869746677066544,
+          "pass": true
+        },
+        {
+          "name": "q0",
+          "generated": 1091.2550885881285,
+          "recorded": 1091.2550885881285,
+          "pass": true
+        },
+        {
+          "name": "qkd",
+          "generated": 1411.7928587408296,
+          "recorded": 1411.7928587408296,
+          "pass": true
+        },
+        {
+          "name": "qph",
+          "generated": 19.224192957513424,
+          "recorded": 19.224192957513424,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 387.52948123887745,
+          "recorded": 387.52948123887745,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 2.8159279265658417,
+          "recorded": 2.8159279265658417,
+          "pass": true
+        },
+        {
+          "name": "T_out",
+          "generated": 130.15505886172338,
+          "recorded": 130.15505886172338,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "a",
+          "actual": 0.869746677066544,
+          "expected": 0.87,
+          "tolerance": 0.02,
+          "pass": true,
+          "relativeErrorPct": -0.02911757855816494
+        },
+        {
+          "name": "q0",
+          "actual": 1091.2550885881285,
+          "expected": 1091.3,
+          "tolerance": 87.304,
+          "pass": true,
+          "relativeErrorPct": -0.004115404734853231
+        },
+        {
+          "name": "w",
+          "actual": 387.52948123887745,
+          "expected": 383.11,
+          "tolerance": 30.6488,
+          "pass": true,
+          "relativeErrorPct": 1.1535802351485052
+        },
+        {
+          "name": "qkd",
+          "actual": 1411.7928587408296,
+          "expected": 1407.92,
+          "tolerance": 112.6336,
+          "pass": true,
+          "relativeErrorPct": 0.2750766194691135
+        },
+        {
+          "name": "qph",
+          "actual": 19.224192957513424,
+          "expected": 19.35,
+          "tolerance": 1.548,
+          "pass": true,
+          "relativeErrorPct": -0.6501655942458802
+        },
+        {
+          "name": "COP",
+          "actual": 2.8159279265658417,
+          "expected": 2.85,
+          "tolerance": 0.08549999999999999,
+          "pass": true,
+          "relativeErrorPct": -1.1955113485669617
+        },
+        {
+          "name": "T_out",
+          "actual": 130.15505886172338,
+          "expected": 123,
+          "tolerance": 5,
+          "pass": false,
+          "relativeErrorPct": 5.817121025791362
+        }
+      ],
+      "referenceStatus": "REVIEW",
+      "values": {
+        "h1": 1408.1361095960415,
+        "t1": -40,
+        "p1": 0.7163327336056275,
+        "s1": 6.24412919930096,
+        "x1": 1,
+        "h2": 1592.0714520163565,
+        "t2": 50.00171938524937,
+        "p2": 2.8907230355806686,
+        "s2": 6.24412919930096,
+        "x2": null,
+        "h3": 1537.150267045841,
+        "t3": 26,
+        "p3": 2.8907230355803275,
+        "s3": 6.067509894332764,
+        "x3": null,
+        "h4": 1450.11168033646,
+        "t4": -10.132879477378992,
+        "p4": 2.8907230355806686,
+        "s4": 5.7571067247388985,
+        "x4": 1,
+        "h5": 1525.8132019035122,
+        "t5": 21.1199289742043,
+        "p5": 2.8907230355806686,
+        "s5": 6.029299404007676,
+        "x5": null,
+        "h6": 1753.3655302772238,
+        "t6": 130.15505886172338,
+        "p6": 11.665360629795277,
+        "s6": 6.029299404007676,
+        "x6": null,
+        "h7": 341.5726715363943,
+        "t7": 30,
+        "p7": 11.665360629795277,
+        "s7": 1.4874273232637334,
+        "x7": 0,
+        "h8": 322.3484785788809,
+        "t8": 26,
+        "p8": 11.665360629800473,
+        "s8": 1.4235910146325814,
+        "x8": null,
+        "h9": 322.3484785788809,
+        "t9": -10.132879477378992,
+        "p9": 2.8907230355806686,
+        "s9": 1.4693128369619786,
+        "x9": 0.13025332293345604,
+        "h10": 153.45458293740387,
+        "t10": -10.132879477378992,
+        "p10": 2.8907230355806686,
+        "s10": 0.8271725256929585,
+        "x10": 0,
+        "h11": 153.45458293740387,
+        "t11": -39.99999999999994,
+        "p11": 0.7163327336056275,
+        "s11": 0.8626943862679832,
+        "x11": 0.09682750063196267,
+        "a": 0.869746677066544,
+        "flash_balance": 0,
+        "mix_balance": 2.2737367544323206e-13,
+        "q0": 1091.2550885881285,
+        "w": 387.52948123887745,
+        "qc": 1411.7928587408296,
+        "qsub": 19.224192957513424,
+        "qic": 47.76751812866284,
+        "COP": 2.8159279265658417,
+        "T_out": 130.15505886172338,
+        "balance": 7.105427357601002e-14,
+        "f1": 0.869746677066544,
+        "f2": 0.869746677066544,
+        "f3": 0.869746677066544,
+        "f4": 0.13025332293345604,
+        "f5": 1,
+        "f6": 1,
+        "f7": 1,
+        "f8": 1,
+        "f9": 1,
+        "f10": 0.869746677066544,
+        "f11": 0.869746677066544
+      }
+    },
+    {
+      "id": 6,
+      "kind": "Two-stage direct-contact flash intercooler",
+      "states": 10,
+      "streams": 10,
+      "checks": [
+        {
+          "name": "State 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 8",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "State 10",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula g",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula a",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula flash_balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula q0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula w",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qc",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qsub",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula qic",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula COP",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula T_out",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f3",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f8",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Formula f10",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C2 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 pressure rise / positive work",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 vapor suction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "compressor C5 compression entropy",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C3 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "intercooler C3 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C6 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "condenser C6 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C7 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "subcooler C7 heat rejection",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C8 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "valve C9 throttling",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C1 pressure equality",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "evaporator C1 refrigeration effect",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive COP and refrigeration",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Whole-loop energy balance",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Strictly ordered low/intermediate/high pressures",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Isobaric domain 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Two-phase flash inlet",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Positive low-stage mass fraction",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Flash energy conservation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Additional flashed mass is nonnegative",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Flash mass conservation",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Vapor cooled in direct contact",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 1 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 2 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 3 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 4 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 5 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 6 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 7 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 8 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 9 normalized flow",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "Stream 10 normalized flow",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "stateConstraints": [
+        {
+          "name": "State 1 t",
+          "actual": -40,
+          "expected": -40,
+          "pass": true
+        },
+        {
+          "name": "State 1 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 2 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 2 s",
+          "actual": 6.24412919930096,
+          "expected": 6.24412919930096,
+          "pass": true
+        },
+        {
+          "name": "State 3 p",
+          "actual": 2.8907230355803275,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 3 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 4 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 4 x",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "State 5 p",
+          "actual": 11.665360629795277,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 5 s",
+          "actual": 5.757106724738902,
+          "expected": 5.7571067247388985,
+          "pass": true
+        },
+        {
+          "name": "State 6 t",
+          "actual": 30,
+          "expected": 30,
+          "pass": true
+        },
+        {
+          "name": "State 6 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 7 p",
+          "actual": 11.665360629800473,
+          "expected": 11.665360629795277,
+          "pass": true
+        },
+        {
+          "name": "State 7 t",
+          "actual": 26,
+          "expected": 26,
+          "pass": true
+        },
+        {
+          "name": "State 8 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 8 h",
+          "actual": 322.3484785788809,
+          "expected": 322.3484785788809,
+          "pass": true
+        },
+        {
+          "name": "State 9 p",
+          "actual": 2.8907230355806686,
+          "expected": 2.8907230355806686,
+          "pass": true
+        },
+        {
+          "name": "State 9 x",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "State 10 p",
+          "actual": 0.7163327336056275,
+          "expected": 0.7163327336056275,
+          "pass": true
+        },
+        {
+          "name": "State 10 h",
+          "actual": 153.45458293740387,
+          "expected": 153.45458293740387,
+          "pass": true
+        }
+      ],
+      "comparison": [
+        {
+          "name": "g",
+          "generated": 0.054709660828225724,
+          "recorded": 0.054709660828225724,
+          "pass": true
+        },
+        {
+          "name": "a",
+          "generated": 0.8150370162383183,
+          "recorded": 0.8150370162383183,
+          "pass": true
+        },
+        {
+          "name": "q0",
+          "generated": 1022.6118878171941,
+          "recorded": 1022.6118878171941,
+          "pass": true
+        },
+        {
+          "name": "qkd",
+          "generated": 1307.8087386642073,
+          "recorded": 1307.8087386642073,
+          "pass": true
+        },
+        {
+          "name": "w",
+          "generated": 349.1838425311684,
+          "recorded": 349.1838425311684,
+          "pass": true
+        },
+        {
+          "name": "COP",
+          "generated": 2.928577337383287,
+          "recorded": 2.928577337383287,
+          "pass": true
+        },
+        {
+          "name": "T_out",
+          "generated": 88.54231513657686,
+          "recorded": 88.54231513657686,
+          "pass": true
+        }
+      ],
+      "referenceComparison": [
+        {
+          "name": "g",
+          "actual": 0.054709660828225724,
+          "expected": 0.053876,
+          "tolerance": 0.01,
+          "pass": true,
+          "relativeErrorPct": 1.5473695675731756
+        },
+        {
+          "name": "q0",
+          "actual": 1022.6118878171941,
+          "expected": 1023.73,
+          "tolerance": 81.89840000000001,
+          "pass": true,
+          "relativeErrorPct": -0.10921944094692257
+        },
+        {
+          "name": "w",
+          "actual": 349.1838425311684,
+          "expected": 345.78,
+          "tolerance": 27.662399999999998,
+          "pass": true,
+          "relativeErrorPct": 0.9843954338505514
+        },
+        {
+          "name": "qkd",
+          "actual": 1307.8087386642073,
+          "expected": 1305.92,
+          "tolerance": 104.4736,
+          "pass": true,
+          "relativeErrorPct": 0.14462897146894657
+        },
+        {
+          "name": "COP",
+          "actual": 2.928577337383287,
+          "expected": 2.96,
+          "tolerance": 0.08879999999999999,
+          "pass": true,
+          "relativeErrorPct": -1.0615764397538214
+        },
+        {
+          "name": "T_out",
+          "actual": 88.54231513657686,
+          "expected": 88,
+          "tolerance": 5,
+          "pass": true,
+          "relativeErrorPct": 0.6162672006555231
+        }
+      ],
+      "referenceStatus": "PASS",
+      "values": {
+        "h1": 1408.1361095960415,
+        "t1": -40,
+        "p1": 0.7163327336056275,
+        "s1": 6.24412919930096,
+        "x1": 1,
+        "h2": 1592.0714520163565,
+        "t2": 50.00171938524937,
+        "p2": 2.8907230355806686,
+        "s2": 6.24412919930096,
+        "x2": null,
+        "h3": 1537.150267045841,
+        "t3": 26,
+        "p3": 2.8907230355803275,
+        "s3": 6.067509894332764,
+        "x3": null,
+        "h4": 1450.11168033646,
+        "t4": -10.132879477378992,
+        "p4": 2.8907230355806686,
+        "s4": 5.7571067247388985,
+        "x4": 1,
+        "h5": 1649.3814102006015,
+        "t5": 88.54231513657686,
+        "p5": 11.665360629795277,
+        "s5": 5.757106724738902,
+        "x5": null,
+        "h6": 341.5726715363943,
+        "t6": 30,
+        "p6": 11.665360629795277,
+        "s6": 1.4874273232637334,
+        "x6": 0,
+        "h7": 322.3484785788809,
+        "t7": 26,
+        "p7": 11.665360629800473,
+        "s7": 1.4235910146325814,
+        "x7": null,
+        "h8": 322.3484785788809,
+        "t8": -10.132879477378992,
+        "p8": 2.8907230355806686,
+        "s8": 1.4693128369619786,
+        "x8": 0.13025332293345604,
+        "h9": 153.45458293740387,
+        "t9": -10.132879477378992,
+        "p9": 2.8907230355806686,
+        "s9": 0.8271725256929585,
+        "x9": 0,
+        "h10": 153.45458293740387,
+        "t10": -39.99999999999994,
+        "p10": 0.7163327336056275,
+        "s10": 0.8626943862679832,
+        "x10": 0.09682750063196267,
+        "g": 0.054709660828225724,
+        "a": 0.8150370162383183,
+        "flash_balance": 1.2789769243681803e-13,
+        "q0": 1022.6118878171941,
+        "w": 349.1838425311684,
+        "qc": 1307.8087386642073,
+        "qsub": 19.224192957513424,
+        "qic": 44.7627987266417,
+        "COP": 2.928577337383287,
+        "T_out": 88.54231513657686,
+        "balance": -2.1316282072803006e-14,
+        "f1": 0.8150370162383183,
+        "f2": 0.8150370162383183,
+        "f3": 0.8150370162383183,
+        "f4": 1,
+        "f5": 1,
+        "f6": 1,
+        "f7": 1,
+        "f8": 1,
+        "f9": 0.8150370162383183,
+        "f10": 0.8150370162383183
+      }
+    }
+  ],
+  "additional": [
+    {
+      "name": "flash topology permutation / renamed IDs",
+      "pass": true
+    },
+    {
+      "name": "flash route coordinates valid and finite",
+      "pass": true
+    },
+    {
+      "name": "flash missing stream rejected",
+      "pass": true
+    },
+    {
+      "name": "flash incompatible pressure rejected",
+      "pass": true
+    },
+    {
+      "name": "flash low-stage capacity and flows from specified high-stage flow",
+      "pass": true
+    },
+    {
+      "name": "flash capacity determines high-stage flow",
+      "pass": true
+    },
+    {
+      "name": "flash inconsistent secondary mass flow rejected in physical verification",
+      "pass": true
+    },
+    {
+      "name": "flash alternate units",
+      "pass": true
+    },
+    {
+      "name": "flash efficiency creates proper auxiliary reference",
+      "pass": true
+    },
+    {
+      "name": "flash impossible vessel quality rejected",
+      "pass": true
+    },
+    {
+      "name": "flash_complete topology permutation / renamed IDs",
+      "pass": true
+    },
+    {
+      "name": "flash_complete route coordinates valid and finite",
+      "pass": true
+    },
+    {
+      "name": "flash_complete missing stream rejected",
+      "pass": true
+    },
+    {
+      "name": "flash_complete incompatible pressure rejected",
+      "pass": true
+    },
+    {
+      "name": "flash_complete low-stage capacity and flows from specified high-stage flow",
+      "pass": true
+    },
+    {
+      "name": "flash_complete capacity determines high-stage flow",
+      "pass": true
+    },
+    {
+      "name": "flash_complete inconsistent secondary mass flow rejected in physical verification",
+      "pass": true
+    },
+    {
+      "name": "flash_complete alternate units",
+      "pass": true
+    },
+    {
+      "name": "flash_complete efficiency creates proper auxiliary reference",
+      "pass": true
+    },
+    {
+      "name": "flash_complete impossible vessel quality rejected",
+      "pass": true
+    }
+  ]
+}

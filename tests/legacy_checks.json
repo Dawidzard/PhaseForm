@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "pass": 18,
+    "fail": 0
+  },
+  "tests": [
+    {
+      "name": "Ideal graph compiles to four states and four processes",
+      "pass": true
+    },
+    {
+      "name": "Stream-to-state identity follows topology, not arbitrary insertion order",
+      "pass": true
+    },
+    {
+      "name": "Equipment inlet/outlet mapping closes loop",
+      "pass": true
+    },
+    {
+      "name": "External subcooler produces five real states and heat rejection term",
+      "pass": true
+    },
+    {
+      "name": "Real compressor generates an unconnected isentropic reference and efficiency formula",
+      "pass": true
+    },
+    {
+      "name": "Superheat/subcooling generate PT states with correct saturation sides",
+      "pass": true
+    },
+    {
+      "name": "Missing required evaporating or condensing temperature rejects compile",
+      "pass": true
+    },
+    {
+      "name": "Open port rejects compilation",
+      "pass": true
+    },
+    {
+      "name": "Series-only compiler rejects a flash topology",
+      "pass": true
+    },
+    {
+      "name": "Incorrect component order despite closed topology rejects compilation",
+      "pass": true
+    },
+    {
+      "name": "Condensing temperature below evaporating temperature rejected",
+      "pass": true
+    },
+    {
+      "name": "Conflicting mass flow rejected",
+      "pass": true
+    },
+    {
+      "name": "One known mass flow generates optional kW results",
+      "pass": true
+    },
+    {
+      "name": "Known P/T/quality values become preflight assertions",
+      "pass": true
+    },
+    {
+      "name": "Graph signature ignores visual placement, flip, and names",
+      "pass": true
+    },
+    {
+      "name": "Graph signature changes for physics or fluid edits",
+      "pass": true
+    },
+    {
+      "name": "Cycle signature ignores solved values, detects changed equations",
+      "pass": true
+    },
+    {
+      "name": "Graph inputs and generated metadata survive JSON round trip",
+      "pass": true
+    }
+  ]
+}

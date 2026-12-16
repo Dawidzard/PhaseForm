@@ -1,0 +1,6 @@
+simple: 18 mapping/signature assertions PASS
+subcooled: 21 mapping/signature assertions PASS
+ihx: 24 mapping/signature assertions PASS
+two-stage: 27 mapping/signature assertions PASS
+flash: 41 mapping/signature assertions PASS
+flash_complete: 38 mapping/signature assertions PASS

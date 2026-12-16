@@ -1,0 +1,3 @@
+# Keep historical copies and the generated test shell out of source statistics.
+archive/** linguist-vendored
+phaseform_v1_1_test_runner.html linguist-generated

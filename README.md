@@ -3,7 +3,36 @@
 See the [stabilization report](STABILIZATION.md) for the CoolProp WASM fix, results and limitations. Run `npm install` and `npm test` with Node 24 for the live and historical suites. The [R134a diagnostic project](examples/R134a_System.json) reproduces the single-stage test configuration.
 
 ## Run
-Open index.html in a desktop browser with internet access (CoolProp WASM loads from its CDN). The interface and cycle-first tools from Phaseform 1.0.1 are retained.
+
+Open `index.html` with the adjacent `js/` and `css/` directories in place. The ordered classic scripts work directly from disk without a development server. Both source and standalone editions load CoolProp WASM 6.6.0 from a CDN.
+
+## Build and test
+
+With Node 24 installed, run these commands from the project root.
+
+```sh
+npm install
+npm run build
+npm test
+```
+
+The dependency-free build creates `dist/index.html` and `dist/phaseform_v1_1_test_runner.html`. Either can travel as one file. The build also refreshes the checked-in browser runner shell from the main HTML. Edit `tests/browser.js` to change browser checks. Run the build after changing markup or script order.
+
+## Source layout
+
+| Area | Files in `js/` |
+| --- | --- |
+| Refrigerants, examples and shared workspace state | reference.js, state.js |
+| Equipment, graph validation and routing | graph.js |
+| Graph planning and physical verification | compiler.js |
+| WASM boundary, property handles and reference offsets | wasm.js, engine.js |
+| Expression evaluation, dependencies and solve scheduling | expressions.js, solver.js |
+| Property field and visualization | field.js, diagrams.js, phase.js, schematic.js |
+| Project files, history, editing and PDF | projects.js, editing.js, pdf.js |
+| Workspace and system builder | tables.js, workspace.js, editor.js |
+| Compiler preflight, publication and startup | compile-cycle.js, app.js |
+
+The application and regression runner share the same scripts up to the last entry point. The UI uses shared browser bindings. The compiler, graph, expression evaluator, solver and property engine keep internal functions or mutable lifecycle state in private closures. Styles live in `css/styles.css`.
 
 Switch to System builder → System examples. You can load any of 12 configurations (six original OTH tasks and the five additional exercises, with the sixth advanced configuration being the no-external-intercooler variant of exercise 3). Loading a template sets its refrigerant, IIR reference and bar absolute. Press Compile & solve. Inspect the p–h and T–s charts, states, results and stream/equipment bindings. Save a JSON or open an existing project. Every advanced project is included in both cycle-first and system-first form in examples/advanced/.
 
@@ -33,9 +62,9 @@ Open phaseform_v1_1_test_runner.html, press Run all 12 systems, then Download JS
 
 **Local validation completed** with the actual compiler, dependency evaluator, property-state oracle built from independent table calculations, and prior recorded CoolProp values. All six new configurations passed, including 90/90 reference formula comparisons and 710 physical/algebraic checks in the six original advanced template runs. Every original state is matched to the independent table-state oracle; equivalent renamed/reordered graphs, changed units, swapped splitter outlets, doubled specified loads/volumes, incomplete graphs and inconsistent known flow specifications were also tested. Previous regression tests passed: 18 legacy, 16 series, 20 additional and six recorded-state replays, plus six synchronization suites.
 
-**Fresh browser WASM execution of Phaseform 1.1 is pending** the user's full test runner. Local Chromium binary and CoolProp Python package are unavailable; no fresh browser run is claimed. The user previously performed the 1.0.1 advanced cycle-first and Advanced 03 live tests (screenshot: 6/6 pass, 37/37 table comparisons pass). Those results are historical; the new compiler logic has offline tests against the same independent equations but still requires the new live end-to-end test.
+The pre-refactor browser run is recorded in [STABILIZATION.md](STABILIZATION.md). The modular Node suite executes both source and standalone script sequences with live CoolProp and a stubbed display.
 
-Developer reproducibility:
+### Historical validation scripts
 - From validation/, run `python build_advanced.py` then `node test.cjs`. This rebuilds the independent reference numbers and exercises the actual compiler kernel embedded in the test.
 - From tests/, run `node legacy_compiler_tests.cjs`, `node series_network_tests.cjs`, `node validate_recorded.cjs`, `node replay_solver.cjs`, `node sync_tests.cjs`.
 

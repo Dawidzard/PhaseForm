@@ -1,3 +1,4 @@
 .npm-temp/
 node_modules/
 .local/
+dist/

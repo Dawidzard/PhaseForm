@@ -1,64 +1,81 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import factory from 'coolprop-wasm/coolprop';
 
-const html=fs.readFileSync('index.html','utf8').replaceAll('\r\n','\n');
-const file='phaseform_v1_1_test_runner.html';
-const runner=fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
-const synced=html.slice(0,html.indexOf('(function start()'))+runner.slice(runner.indexOf('save=()=>{};showGrid'));
-if(process.argv.includes('--sync')){fs.writeFileSync(file,synced);process.exit()}
-assert(runner===synced,'Run npm run sync-runner after changing the app');
-for(const src of [html,runner])new Function(src.split('<script>')[1].split('</script>')[0]);
-const module=await WebAssembly.compile(fs.readFileSync(new URL('coolprop.wasm',import.meta.resolve('coolprop-wasm/coolprop'))));
-// Execute current production functions. Only DOM rendering, downloads and persistence are stubbed.
-function section(start,end,src=html){
-  const i=src.indexOf(start),j=src.indexOf(end,i+1);
-  assert(i>=0&&j>i,start+' to '+end);
-  return src.slice(i,j);
+const read = path => fs.readFileSync(path,'utf8');
+const module = await WebAssembly.compile(fs.readFileSync(new URL('coolprop.wasm',import.meta.resolve('coolprop-wasm/coolprop'))));
+const example = JSON.parse(read('examples/R134a_System.json'));
+
+// Evaluate every classic script in document order, without extracting code by line or marker.
+function workstation(page) {
+  const noop = () => {};
+  const elements = new Map();
+  function element() {
+    return {
+      dataset:{}, style:{}, focus:noop, append:noop, setAttribute:noop, getContext:noop,
+      addEventListener(type,fn){this[type]=fn},
+      dispatchEvent(event){(this['on'+event.type]||this[event.type])?.({target:this})}
+    };
+  }
+  const document = {
+    head:element(), body:element(), documentElement:element(), createElement:element,
+    querySelectorAll:()=>[],querySelector:element,addEventListener:noop,
+    getElementById(id){
+      if (!elements.has(id)) elements.set(id,element());
+      return elements.get(id);
+    }
+  };
+  const context = vm.createContext({
+    factory,module,assert,example,console,document,noop,Event,Error,WebAssembly,
+    setTimeout,clearTimeout,requestAnimationFrame:noop,matchMedia:()=>({matches:false}),
+    ResizeObserver:class {observe(){}},localStorage:{setItem:noop,getItem:()=>null},
+    window:{confirm:()=>true}
+  });
+  const run = (code,filename) => vm.runInContext(code,context,{filename});
+  const html = read(page);
+  document.getElementById('snapshot').textContent = html.match(/id="snapshot">([^<]+)/)?.[1];
+  const scripts = [...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
+  for (const [index,[,file,inline]] of scripts.entries()) {
+    const code = file ? read(file) : inline;
+    if (index === scripts.length-1) {
+      run(`
+        renderHeader=()=>{$('fluid').value=S.fluid};
+        renderAll=()=>renderHeader();
+        renderOutputs=()=>evalResults();
+        renderProcesses=renderTable=sbFit=sbHint=drawCharts=drawSoon=showVeils=ccRender=sbRender=noop;
+        save=noop;
+        showGrid=false;
+        fetchEngine=async()=>[factory,module];
+      `,'headless-ui');
+    }
+    run(code,file||page);
+  }
+  return run;
 }
-const code=[
- section('const FLUIDS=','function renderHeader()'),
- section('function evalResults()', 'function renderResults('),
- section('function inputsJSON()', 'function restore('),
- section('function nextLabel()', '// states table'),
- section('// header controls', "$('isoDensity').value=isoDensity;"),
- section('function cacheJSON()', 'function save()'),
- section('function applyProject(', "$('newBtn').addEventListener"),
- section('function sbLoadExample(', "sb('sbTemplate').onchange"),
- section('let compiledMeta=', 'function ccRender()'),
- section('function ccAccounting(', 'function ccJumpSystem('),
- section('function ccPreflight(', "$('ccFocusSystem').addEventListener"),
- section('const FULL_CASES=', 'const fe=',runner),
- section('function rValues(', 'function renderFull()',runner),
- section('async function runFull()', "fe('full-run').onclick",runner)
-].join('\n');
-const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
-const harness=`
-'use strict';
-let G,workspaceMode,liveProbe,pinnedFocus,hoverFocus,fullReport;
-const elements=new Map(),noop=()=>{},window={confirm:()=>true},localStorage={setItem:noop};
-function $(id){
- if(!elements.has(id))elements.set(id,{dataset:{},focus:noop,addEventListener(k,fn){this[k]=fn},dispatchEvent(e){this[e.type]({target:this})}});
- return elements.get(id);
+
+for (const prefix of ['', 'dist/']) {
+  const app = workstation(prefix+'index.html');
+  await app('loadCP()');
+  assert(app('S.states.length>0 && S.states.every(s=>s.status==="ok")'));
 }
-const fe=$,clone=structuredClone,esc=String,save=noop,sbFit=noop,sbHint=noop,drawCharts=noop,renderTable=noop,renderProcesses=noop,drawSoon=noop,showVeils=noop,ccRender=noop,sbRender=noop,renderFull=noop;
-function sbLoadGraph(raw,mode){G=gNormalize(raw);workspaceMode=mode}
-function renderHeader(){$('fluid').value=S.fluid}
-function renderAll(){renderHeader()}
-function renderOutputs(){evalResults()}
-`;
-await new AsyncFunction('factory','module','assert','example',harness+code+
-  "\nshowGrid=false;engineSource=[factory,module];$('sbTemplate').change=e=>sbLoadExample(e.target.value);return ("+suite.toString()+")();")(factory,module,assert,JSON.parse(fs.readFileSync('examples/R134a_System.json')));
+const bundled = workstation('dist/phaseform_v1_1_test_runner.html');
+await bundled('runFull()');
+assert.equal(bundled('fullReport.total.pass'),12);
+console.log('Standalone runner: 12/12 PASS');
+const run = workstation('phaseform_v1_1_test_runner.html');
+await run('('+suite.toString()+')();','regression-suite');
 
 async function suite(){
   let stack;
   // Observe the real stack without changing any property calculation.
-  engineSource=[opts=>factory({instantiateWasm(imports,receive){
+  fetchEngine=async()=>[opts=>factory({instantiateWasm(imports,receive){
     return opts.instantiateWasm(imports,(instance,compiled)=>{
       stack=instance.exports.emscripten_stack_get_current;
       receive(instance,compiled);
     });
   }}),module];
+  const {state:as,pair}=properties;
   await runFull();
   console.log(fullReport.total);
   for(const c of fullReport.cases)console.log(c.label,c.status,c.cycleCOP,c.systemCOP,c.error||'');
@@ -67,7 +84,7 @@ async function suite(){
   assert(fullReport.deltaCOP.modePass&&fullReport.deltaCOP.tablePass);
   const change=async(id,value)=>{
     const target=$(id);target.value=value;
-    await target.change({target});clearTimeout(solveTimer);
+    await target.change({target});cancelSolve();
   };
   const near=(a,b,tol=1e-7)=>assert(Math.abs(a-b)<tol, a+' != '+b);
   const cop=()=>S.results.find(r=>r.name==='COP').val;
@@ -130,27 +147,27 @@ async function suite(){
     if(f==='R744'){await change('ref','NBP');assert.equal(S.ref,'DEF');assert.match($('toast').textContent,/saturation range/)}
   }
   const start=stack();
-  const original=CP,handle=as(),baseline=flash('TQ',0,0);
+  const original=await loadCP(),handle=as(),baseline=flash('TQ',0,0);
   for(let i=0;i<3000;i++){
     assert.throws(()=>handle.update(pair('QT_INPUTS'),0,520),StateError);
     if(i%100===0)near(flash('TQ',0,0).h,baseline.h);
   }
-  assert.equal(stack(),start);assert.equal(CP,original);assert.equal(as(),handle);
+  assert.equal(stack(),start);assert.equal(await loadCP(),original);assert.equal(as(),handle);
   await buildGrid();assert(grid?.T.length&&grid.s.length&&grid.h.length&&grid.p.length);
   console.log('Fluid switching, unsupported reference, 3000 native rejections and diagram field PASS');
   applyProject({...example,ref:'IIR'});await solveAll({full:true});
-  function trap(){
-    const old=CP,call=CP.nativeCall;
+  async function trap(){
+    const old=await loadCP(),call=old.nativeCall;
     let attempts=0;
-    CP.nativeCall=()=>call(()=>{attempts++;throw new WebAssembly.RuntimeError('memory access out of bounds')});
-    return ()=>{assert.equal(attempts,1);assert.notEqual(CP,old)};
+    old.nativeCall=()=>call(()=>{attempts++;throw new WebAssembly.RuntimeError('memory access out of bounds')});
+    return async()=>{assert.equal(attempts,1);if(properties.ready)assert.notEqual(await loadCP(),old)};
   }
-  let check=trap();
+  let check=await trap();
   assert.throws(()=>ccPreflight(ccPlan(G,ccSettings())),/engine failed: memory access/);
-  check();assert.equal(CP,null);assert.equal(AS,null);assert.equal(cpPromise,null);
+  await check();assert(!properties.ready);assert(properties.failure instanceof EngineFailure);
   const engines=await Promise.all([loadCP(),loadCP()]);assert.equal(engines[0],engines[1]);
-  setOffsets();check=trap();assert((await compile()).ok);check();near(cop(),target);
-  check=trap();await solveAll();check();solved();near(cop(),target);
+  setOffsets();check=await trap();assert((await compile()).ok);await check();near(cop(),target);
+  check=await trap();await solveAll();await check();solved();near(cop(),target);
   const before=JSON.stringify(inputsJSON().states);
   G.nodes.find(n=>n.type==='condenser').params.T_sat_C=200;
   const rejected=await compile();assert(!rejected.ok);assert.match(rejected.error,/State 3.*saturation/i);

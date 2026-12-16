@@ -1,0 +1,341 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 05 · Direct + flooded evaporators",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "note": "",
+  "states": [],
+  "conns": [],
+  "isobars": [],
+  "results": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "HP",
+        "type": "compressor",
+        "name": "HP compressor",
+        "x": 660,
+        "y": 60,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "CD",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 940,
+        "y": 60,
+        "params": {
+          "T_sat_C": 40
+        },
+        "flip": true
+      },
+      {
+        "id": "HS",
+        "type": "splitter",
+        "name": "Condenser liquid split",
+        "x": 80,
+        "y": 60,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "FV",
+        "type": "valve",
+        "name": "Flash valve",
+        "x": 340,
+        "y": 260,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "TK",
+        "type": "coil_intercooler",
+        "name": "Coil intercooler",
+        "x": 660,
+        "y": 260,
+        "params": {
+          "T_sat_C": -10,
+          "T_coil_out_C": 12
+        },
+        "flip": false
+      },
+      {
+        "id": "LS",
+        "type": "splitter",
+        "name": "Subcooled liquid split",
+        "x": 80,
+        "y": 260,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "V1",
+        "type": "valve",
+        "name": "Expansion valve 1",
+        "x": 80,
+        "y": 480,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "V2",
+        "type": "valve",
+        "name": "Expansion valve 2",
+        "x": 80,
+        "y": 660,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "E1",
+        "type": "evaporator",
+        "name": "Evaporator 1",
+        "x": 340,
+        "y": 480,
+        "params": {
+          "T_sat_C": -40,
+          "Q0_kW": 75
+        },
+        "flip": false
+      },
+      {
+        "id": "E2",
+        "type": "flooded_evaporator",
+        "name": "Evaporator 2",
+        "x": 340,
+        "y": 660,
+        "params": {
+          "T_sat_C": -20,
+          "Q0_kW": 120
+        },
+        "flip": false
+      },
+      {
+        "id": "LP1",
+        "type": "compressor",
+        "name": "LP compressor 1",
+        "x": 660,
+        "y": 480,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "LP2",
+        "type": "compressor",
+        "name": "LP compressor 2",
+        "x": 660,
+        "y": 660,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "TK",
+          "port": "vapor"
+        },
+        "to": {
+          "node": "HP",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "HP",
+          "port": "out"
+        },
+        "to": {
+          "node": "CD",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "CD",
+          "port": "out"
+        },
+        "to": {
+          "node": "HS",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "HS",
+          "port": "out_1"
+        },
+        "to": {
+          "node": "TK",
+          "port": "coil_in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L5",
+        "name": "S5",
+        "from": {
+          "node": "HS",
+          "port": "out_2"
+        },
+        "to": {
+          "node": "FV",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L6",
+        "name": "S6",
+        "from": {
+          "node": "FV",
+          "port": "out"
+        },
+        "to": {
+          "node": "TK",
+          "port": "flash_in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L7",
+        "name": "S7",
+        "from": {
+          "node": "TK",
+          "port": "coil_out"
+        },
+        "to": {
+          "node": "LS",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L8",
+        "name": "S8",
+        "from": {
+          "node": "LS",
+          "port": "out_1"
+        },
+        "to": {
+          "node": "V1",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L9",
+        "name": "S9",
+        "from": {
+          "node": "LS",
+          "port": "out_2"
+        },
+        "to": {
+          "node": "V2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L10",
+        "name": "S10",
+        "from": {
+          "node": "V1",
+          "port": "out"
+        },
+        "to": {
+          "node": "E1",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L11",
+        "name": "S11",
+        "from": {
+          "node": "V2",
+          "port": "out"
+        },
+        "to": {
+          "node": "E2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L12",
+        "name": "S12",
+        "from": {
+          "node": "E1",
+          "port": "out"
+        },
+        "to": {
+          "node": "LP1",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L13",
+        "name": "S13",
+        "from": {
+          "node": "E2",
+          "port": "out"
+        },
+        "to": {
+          "node": "LP2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L14",
+        "name": "S14",
+        "from": {
+          "node": "LP1",
+          "port": "out"
+        },
+        "to": {
+          "node": "TK",
+          "port": "vapor_1"
+        },
+        "params": {}
+      },
+      {
+        "id": "L15",
+        "name": "S15",
+        "from": {
+          "node": "LP2",
+          "port": "out"
+        },
+        "to": {
+          "node": "TK",
+          "port": "vapor_2"
+        },
+        "params": {}
+      }
+    ]
+  }
+}

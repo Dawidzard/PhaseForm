@@ -1,0 +1,371 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 04 · Vapor pressure regulation",
+  "fluid": "R134a",
+  "ref": "IIR",
+  "unit": "bar",
+  "note": "",
+  "states": [],
+  "conns": [],
+  "isobars": [],
+  "results": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "HP",
+        "type": "compressor",
+        "name": "HP compressor",
+        "x": 940,
+        "y": 60,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": true
+      },
+      {
+        "id": "CD",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 660,
+        "y": 60,
+        "params": {
+          "T_sat_C": 30
+        },
+        "flip": true
+      },
+      {
+        "id": "SC",
+        "type": "subcooler",
+        "name": "Subcooler",
+        "x": 340,
+        "y": 60,
+        "params": {
+          "T_out_C": 24
+        },
+        "flip": true
+      },
+      {
+        "id": "FV",
+        "type": "valve",
+        "name": "Flash valve",
+        "x": 80,
+        "y": 60,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "SEP",
+        "type": "separator",
+        "name": "Flash separator",
+        "x": 80,
+        "y": 260,
+        "params": {
+          "T_sat_C": 0
+        },
+        "flip": false
+      },
+      {
+        "id": "HM",
+        "type": "mixer",
+        "name": "HP suction mixer",
+        "x": 940,
+        "y": 260,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "LP",
+        "type": "compressor",
+        "name": "LP compressor",
+        "x": 660,
+        "y": 260,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "LS",
+        "type": "splitter",
+        "name": "Separator liquid split",
+        "x": 80,
+        "y": 440,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "V1",
+        "type": "valve",
+        "name": "Expansion valve 1",
+        "x": 340,
+        "y": 440,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "V2",
+        "type": "valve",
+        "name": "Expansion valve 2",
+        "x": 340,
+        "y": 660,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "E1",
+        "type": "evaporator",
+        "name": "Evaporator 1",
+        "x": 660,
+        "y": 440,
+        "params": {
+          "T_sat_C": -20,
+          "Q0_kW": 50
+        },
+        "flip": false
+      },
+      {
+        "id": "E2",
+        "type": "evaporator",
+        "name": "Evaporator 2",
+        "x": 660,
+        "y": 660,
+        "params": {
+          "T_sat_C": -30,
+          "Q0_kW": 105
+        },
+        "flip": false
+      },
+      {
+        "id": "PR",
+        "type": "pressure_regulator",
+        "name": "Vapor pressure regulator",
+        "x": 940,
+        "y": 440,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "LM",
+        "type": "mixer",
+        "name": "LP suction mixer",
+        "x": 940,
+        "y": 660,
+        "params": {},
+        "flip": true
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "HP",
+          "port": "out"
+        },
+        "to": {
+          "node": "CD",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "CD",
+          "port": "out"
+        },
+        "to": {
+          "node": "SC",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "SC",
+          "port": "out"
+        },
+        "to": {
+          "node": "FV",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "FV",
+          "port": "out"
+        },
+        "to": {
+          "node": "SEP",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L5",
+        "name": "S5",
+        "from": {
+          "node": "SEP",
+          "port": "vapor"
+        },
+        "to": {
+          "node": "HM",
+          "port": "in_2"
+        },
+        "params": {}
+      },
+      {
+        "id": "L6",
+        "name": "S6",
+        "from": {
+          "node": "HM",
+          "port": "out"
+        },
+        "to": {
+          "node": "HP",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L7",
+        "name": "S7",
+        "from": {
+          "node": "SEP",
+          "port": "liquid"
+        },
+        "to": {
+          "node": "LS",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L8",
+        "name": "S8",
+        "from": {
+          "node": "LS",
+          "port": "out_1"
+        },
+        "to": {
+          "node": "V1",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L9",
+        "name": "S9",
+        "from": {
+          "node": "LS",
+          "port": "out_2"
+        },
+        "to": {
+          "node": "V2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L10",
+        "name": "S10",
+        "from": {
+          "node": "V1",
+          "port": "out"
+        },
+        "to": {
+          "node": "E1",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L11",
+        "name": "S11",
+        "from": {
+          "node": "V2",
+          "port": "out"
+        },
+        "to": {
+          "node": "E2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L12",
+        "name": "S12",
+        "from": {
+          "node": "E1",
+          "port": "out"
+        },
+        "to": {
+          "node": "PR",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L13",
+        "name": "S13",
+        "from": {
+          "node": "PR",
+          "port": "out"
+        },
+        "to": {
+          "node": "LM",
+          "port": "in_1"
+        },
+        "params": {}
+      },
+      {
+        "id": "L14",
+        "name": "S14",
+        "from": {
+          "node": "E2",
+          "port": "out"
+        },
+        "to": {
+          "node": "LM",
+          "port": "in_2"
+        },
+        "params": {}
+      },
+      {
+        "id": "L15",
+        "name": "S15",
+        "from": {
+          "node": "LM",
+          "port": "out"
+        },
+        "to": {
+          "node": "LP",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L16",
+        "name": "S16",
+        "from": {
+          "node": "LP",
+          "port": "out"
+        },
+        "to": {
+          "node": "HM",
+          "port": "in_1"
+        },
+        "params": {}
+      }
+    ]
+  }
+}

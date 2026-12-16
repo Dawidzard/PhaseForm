@@ -1,0 +1,250 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 04 · Two evaporating pressures / vapor regulator",
+  "fluid": "R134a",
+  "ref": "IIR",
+  "unit": "bar",
+  "workspace": "cycle",
+  "note": "Ideal compressors; two evaporators have dry saturated vapor outlets. R1 vapor throttles isenthalpically to R2 pressure and mixes before LP compressor. Separator and HP mixing links dashed, not single-stream trajectories. External subcooler to 24°C. The LP suction is mixed superheated vapor, not saturated.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-20",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "TQ",
+      "a": "-30",
+      "b": "1"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "PH",
+      "a": "p2",
+      "b": "h1"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "PH",
+      "a": "p2",
+      "b": "(50*h3/(h1-h12)+105*h2/(h2-h12))/(50/(h1-h12)+105/(h2-h12))"
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "pair": "PS",
+      "a": "p6",
+      "b": "s4"
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "pair": "TQ",
+      "a": "0",
+      "b": "1"
+    },
+    {
+      "id": 7,
+      "label": "7",
+      "pair": "PH",
+      "a": "p6",
+      "b": "(1-x11)*h5+x11*h6"
+    },
+    {
+      "id": 8,
+      "label": "8",
+      "pair": "PS",
+      "a": "p9",
+      "b": "s7"
+    },
+    {
+      "id": 9,
+      "label": "9",
+      "pair": "TQ",
+      "a": "30",
+      "b": "0"
+    },
+    {
+      "id": 10,
+      "label": "10",
+      "pair": "PT",
+      "a": "p9",
+      "b": "24"
+    },
+    {
+      "id": 11,
+      "label": "11",
+      "pair": "PH",
+      "a": "p6",
+      "b": "h10"
+    },
+    {
+      "id": 12,
+      "label": "12",
+      "pair": "PQ",
+      "a": "p6",
+      "b": "0"
+    },
+    {
+      "id": 13,
+      "label": "13",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h12"
+    },
+    {
+      "id": 14,
+      "label": "14",
+      "pair": "PH",
+      "a": "p2",
+      "b": "h12"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 3
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "accounting": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "accounting": true
+    },
+    {
+      "a": 4,
+      "b": 5
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "accounting": true
+    },
+    {
+      "a": 6,
+      "b": 7,
+      "accounting": true
+    },
+    {
+      "a": 7,
+      "b": 8
+    },
+    {
+      "a": 8,
+      "b": 9
+    },
+    {
+      "a": 9,
+      "b": 10
+    },
+    {
+      "a": 10,
+      "b": 11
+    },
+    {
+      "a": 11,
+      "b": 6,
+      "accounting": true
+    },
+    {
+      "a": 11,
+      "b": 12,
+      "accounting": true
+    },
+    {
+      "a": 12,
+      "b": 13
+    },
+    {
+      "a": 12,
+      "b": 14
+    },
+    {
+      "a": 13,
+      "b": 1
+    },
+    {
+      "a": 14,
+      "b": 2
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "m1",
+      "expr": "50/(h1-h12)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "m2",
+      "expr": "105/(h2-h12)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "mL",
+      "expr": "m1+m2",
+      "unit": "kg/s"
+    },
+    {
+      "name": "mH",
+      "expr": "mL/(1-x11)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "WLP",
+      "expr": "mL*(h5-h4)",
+      "unit": "kW"
+    },
+    {
+      "name": "WHP",
+      "expr": "mH*(h8-h7)",
+      "unit": "kW"
+    },
+    {
+      "name": "Qc",
+      "expr": "mH*(h8-h9)",
+      "unit": "kW"
+    },
+    {
+      "name": "Qsub",
+      "expr": "mH*(h9-h10)",
+      "unit": "kW"
+    },
+    {
+      "name": "COP",
+      "expr": "155/(WLP+WHP)",
+      "unit": "–"
+    },
+    {
+      "name": "VLP",
+      "expr": "3600*mL*v4",
+      "unit": "m³/h"
+    },
+    {
+      "name": "VHP",
+      "expr": "3600*mH*v7",
+      "unit": "m³/h"
+    },
+    {
+      "name": "T_out",
+      "expr": "T5",
+      "unit": "°C"
+    },
+    {
+      "name": "balance",
+      "expr": "Qc+Qsub-155-WLP-WHP",
+      "unit": "kW"
+    }
+  ]
+}

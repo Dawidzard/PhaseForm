@@ -1,0 +1,234 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 02 · Parallel evaporators / coil intercooling",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "workspace": "cycle",
+  "note": "Ideal saturated compressor suction, isentropic compression, no pressure drops. Central flash-intercooler with high-pressure liquid coil; dashed links denote vessel accounting, not a single-stream trajectory. Local flooded recirculation is not specified; calculated flows are net refrigerant flow. State 5 = HP suction; 6 = HP discharge; 8 = liquid coil outlet.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-40",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "PS",
+      "a": "p5",
+      "b": "s1"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "TQ",
+      "a": "-30",
+      "b": "1"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "PS",
+      "a": "p5",
+      "b": "s3"
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "pair": "TQ",
+      "a": "-10",
+      "b": "1"
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "pair": "PS",
+      "a": "p7",
+      "b": "s5"
+    },
+    {
+      "id": 7,
+      "label": "7",
+      "pair": "TQ",
+      "a": "30",
+      "b": "0"
+    },
+    {
+      "id": 8,
+      "label": "8",
+      "pair": "PT",
+      "a": "p7",
+      "b": "2"
+    },
+    {
+      "id": 9,
+      "label": "9",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h8"
+    },
+    {
+      "id": 10,
+      "label": "10",
+      "pair": "PH",
+      "a": "p3",
+      "b": "h8"
+    },
+    {
+      "id": 11,
+      "label": "11",
+      "pair": "PH",
+      "a": "p5",
+      "b": "h7"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 2
+    },
+    {
+      "a": 3,
+      "b": 4
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "accounting": true
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "accounting": true
+    },
+    {
+      "a": 5,
+      "b": 6
+    },
+    {
+      "a": 6,
+      "b": 7
+    },
+    {
+      "a": 7,
+      "b": 8
+    },
+    {
+      "a": 8,
+      "b": 9
+    },
+    {
+      "a": 8,
+      "b": 10
+    },
+    {
+      "a": 9,
+      "b": 1
+    },
+    {
+      "a": 10,
+      "b": 3
+    },
+    {
+      "a": 7,
+      "b": 11
+    },
+    {
+      "a": 11,
+      "b": 5,
+      "accounting": true
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "Q1",
+      "expr": "85",
+      "unit": "kW"
+    },
+    {
+      "name": "Q2",
+      "expr": "100",
+      "unit": "kW"
+    },
+    {
+      "name": "m1",
+      "expr": "Q1/(h1-h8)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "m2",
+      "expr": "Q2/(h3-h8)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "mH",
+      "expr": "(m1*(h2-h8)+m2*(h4-h8))/(h5-h7)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "mflash",
+      "expr": "mH-m1-m2",
+      "unit": "kg/s"
+    },
+    {
+      "name": "W1",
+      "expr": "m1*(h2-h1)",
+      "unit": "kW"
+    },
+    {
+      "name": "W2",
+      "expr": "m2*(h4-h3)",
+      "unit": "kW"
+    },
+    {
+      "name": "WH",
+      "expr": "mH*(h6-h5)",
+      "unit": "kW"
+    },
+    {
+      "name": "W",
+      "expr": "W1+W2+WH",
+      "unit": "kW"
+    },
+    {
+      "name": "Qc",
+      "expr": "mH*(h6-h7)",
+      "unit": "kW"
+    },
+    {
+      "name": "COP",
+      "expr": "(Q1+Q2)/W",
+      "unit": "–"
+    },
+    {
+      "name": "V1",
+      "expr": "3600*m1*v1",
+      "unit": "m³/h"
+    },
+    {
+      "name": "V2",
+      "expr": "3600*m2*v3",
+      "unit": "m³/h"
+    },
+    {
+      "name": "VH",
+      "expr": "3600*mH*v5",
+      "unit": "m³/h"
+    },
+    {
+      "name": "T_out",
+      "expr": "T6",
+      "unit": "°C"
+    },
+    {
+      "name": "balance",
+      "expr": "Qc-Q1-Q2-W",
+      "unit": "kW"
+    }
+  ]
+}

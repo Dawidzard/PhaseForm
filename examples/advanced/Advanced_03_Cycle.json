@@ -1,0 +1,199 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 03 · External intercooling",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "workspace": "cycle",
+  "note": "Intermediate pressure is not specified in the problem: conditional solution assumes geometric mean of absolute evaporation and condensation pressures, identical in both variants. HP theoretical swept volume 300 m³/h; ideal compressors, saturated suction. Dashed links = vessel accounting. External liquid subcooling to 34°C retained in both variants.",
+  "states": [
+    {
+      "id": 1,
+      "label": "1",
+      "pair": "TQ",
+      "a": "-30",
+      "b": "1"
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "pair": "PS",
+      "a": "sqrt(p1*p6)",
+      "b": "s1"
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "pair": "PT",
+      "a": "p2",
+      "b": "34"
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "pair": "PQ",
+      "a": "p2",
+      "b": "1"
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "pair": "PS",
+      "a": "p6",
+      "b": "s4"
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "pair": "TQ",
+      "a": "40",
+      "b": "0"
+    },
+    {
+      "id": 7,
+      "label": "7",
+      "pair": "PT",
+      "a": "p6",
+      "b": "34"
+    },
+    {
+      "id": 8,
+      "label": "8",
+      "pair": "PH",
+      "a": "p2",
+      "b": "h7"
+    },
+    {
+      "id": 9,
+      "label": "9",
+      "pair": "PQ",
+      "a": "p2",
+      "b": "0"
+    },
+    {
+      "id": 10,
+      "label": "10",
+      "pair": "PH",
+      "a": "p1",
+      "b": "h9"
+    }
+  ],
+  "conns": [
+    {
+      "a": 1,
+      "b": 2
+    },
+    {
+      "a": 2,
+      "b": 3
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "accounting": true
+    },
+    {
+      "a": 4,
+      "b": 5
+    },
+    {
+      "a": 5,
+      "b": 6
+    },
+    {
+      "a": 6,
+      "b": 7
+    },
+    {
+      "a": 7,
+      "b": 8
+    },
+    {
+      "a": 8,
+      "b": 4,
+      "accounting": true
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "accounting": true
+    },
+    {
+      "a": 9,
+      "b": 10
+    },
+    {
+      "a": 10,
+      "b": 1
+    }
+  ],
+  "isobars": [],
+  "results": [
+    {
+      "name": "mH",
+      "expr": "300/(3600*v4)",
+      "unit": "kg/s"
+    },
+    {
+      "name": "a",
+      "expr": "(h4-h8)/(h3-h9)",
+      "unit": "–"
+    },
+    {
+      "name": "mL",
+      "expr": "mH*a",
+      "unit": "kg/s"
+    },
+    {
+      "name": "Q0",
+      "expr": "mL*(h1-h10)",
+      "unit": "kW"
+    },
+    {
+      "name": "WLP",
+      "expr": "mL*(h2-h1)",
+      "unit": "kW"
+    },
+    {
+      "name": "WHP",
+      "expr": "mH*(h5-h4)",
+      "unit": "kW"
+    },
+    {
+      "name": "Qc",
+      "expr": "mH*(h5-h6)",
+      "unit": "kW"
+    },
+    {
+      "name": "Qsub",
+      "expr": "mH*(h6-h7)",
+      "unit": "kW"
+    },
+    {
+      "name": "Qic",
+      "expr": "mL*(h2-h3)",
+      "unit": "kW"
+    },
+    {
+      "name": "COP",
+      "expr": "Q0/(WLP+WHP)",
+      "unit": "–"
+    },
+    {
+      "name": "T_out",
+      "expr": "T5",
+      "unit": "°C"
+    },
+    {
+      "name": "p_mid",
+      "expr": "p4",
+      "unit": "bar"
+    },
+    {
+      "name": "balance",
+      "expr": "Qc+Qsub+Qic-Q0-WLP-WHP",
+      "unit": "kW"
+    }
+  ]
+}

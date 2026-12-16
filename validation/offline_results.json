@@ -1,0 +1,77 @@
+{
+  "method": "Actual compiler, state evaluator and independent table-state oracle; no fresh WASM claims",
+  "cases": [
+    {
+      "case": "01",
+      "fluid": "R717",
+      "mode": "parallel",
+      "states": 15,
+      "streams": 15,
+      "formulas": 59,
+      "checks": 133,
+      "compared": 17,
+      "COP": 2.3460099737839477,
+      "pass": true
+    },
+    {
+      "case": "02",
+      "fluid": "R717",
+      "mode": "parallel",
+      "states": 15,
+      "streams": 15,
+      "formulas": 59,
+      "checks": 133,
+      "compared": 17,
+      "COP": 3.0992595679241055,
+      "pass": true
+    },
+    {
+      "case": "03",
+      "fluid": "R717",
+      "mode": "branch",
+      "states": 10,
+      "streams": 10,
+      "formulas": 40,
+      "checks": 90,
+      "compared": 13,
+      "COP": 3.072244926644874,
+      "pass": true
+    },
+    {
+      "case": "03b",
+      "fluid": "R717",
+      "mode": "branch",
+      "states": 10,
+      "streams": 9,
+      "formulas": 38,
+      "checks": 85,
+      "compared": 13,
+      "COP": 3.011080130396099,
+      "pass": true
+    },
+    {
+      "case": "04",
+      "fluid": "R134a",
+      "mode": "parallel",
+      "states": 16,
+      "streams": 16,
+      "formulas": 58,
+      "checks": 136,
+      "compared": 13,
+      "COP": 3.601144720690439,
+      "pass": true
+    },
+    {
+      "case": "05",
+      "fluid": "R717",
+      "mode": "parallel",
+      "states": 15,
+      "streams": 15,
+      "formulas": 59,
+      "checks": 133,
+      "compared": 17,
+      "COP": 2.9080906602321006,
+      "pass": true
+    }
+  ]
+}

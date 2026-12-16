@@ -1,0 +1,246 @@
+{
+  "app": "Ciklon",
+  "format": 1,
+  "title": "Advanced 03 · Complete flash intercooling (system-first)",
+  "fluid": "R717",
+  "ref": "IIR",
+  "unit": "bar",
+  "states": [],
+  "conns": [],
+  "results": [],
+  "isobars": [],
+  "workspace": "system",
+  "system": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "C1",
+        "type": "evaporator",
+        "name": "Evaporator",
+        "x": 60,
+        "y": 620,
+        "params": {
+          "T_sat_C": -30,
+          "superheat_K": 0
+        },
+        "flip": false
+      },
+      {
+        "id": "C2",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 340,
+        "y": 620,
+        "params": {
+          "eta_is": 1
+        },
+        "flip": false
+      },
+      {
+        "id": "C3",
+        "type": "intercooler",
+        "name": "Intercooler",
+        "x": 620,
+        "y": 620,
+        "params": {
+          "T_out_C": 34
+        },
+        "flip": false
+      },
+      {
+        "id": "C4",
+        "type": "flash_intercooler",
+        "name": "Flash intercooler",
+        "x": 900,
+        "y": 380,
+        "params": {},
+        "flip": false
+      },
+      {
+        "id": "C5",
+        "type": "compressor",
+        "name": "Compressor",
+        "x": 900,
+        "y": 100,
+        "params": {
+          "eta_is": 1,
+          "V_m3h": 300
+        },
+        "flip": true
+      },
+      {
+        "id": "C6",
+        "type": "condenser",
+        "name": "Condenser",
+        "x": 620,
+        "y": 100,
+        "params": {
+          "T_sat_C": 40
+        },
+        "flip": true
+      },
+      {
+        "id": "C7",
+        "type": "subcooler",
+        "name": "Subcooler",
+        "x": 340,
+        "y": 100,
+        "params": {
+          "T_out_C": 34
+        },
+        "flip": true
+      },
+      {
+        "id": "C8",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 60,
+        "y": 100,
+        "params": {},
+        "flip": true
+      },
+      {
+        "id": "C9",
+        "type": "valve",
+        "name": "Expansion valve",
+        "x": 60,
+        "y": 380,
+        "params": {},
+        "flip": true
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "name": "S1",
+        "from": {
+          "node": "C1",
+          "port": "out"
+        },
+        "to": {
+          "node": "C2",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L2",
+        "name": "S2",
+        "from": {
+          "node": "C2",
+          "port": "out"
+        },
+        "to": {
+          "node": "C3",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L3",
+        "name": "S3",
+        "from": {
+          "node": "C3",
+          "port": "out"
+        },
+        "to": {
+          "node": "C4",
+          "port": "vapor_in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L4",
+        "name": "S4",
+        "from": {
+          "node": "C4",
+          "port": "vapor"
+        },
+        "to": {
+          "node": "C5",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L5",
+        "name": "S5",
+        "from": {
+          "node": "C5",
+          "port": "out"
+        },
+        "to": {
+          "node": "C6",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L6",
+        "name": "S6",
+        "from": {
+          "node": "C6",
+          "port": "out"
+        },
+        "to": {
+          "node": "C7",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L7",
+        "name": "S7",
+        "from": {
+          "node": "C7",
+          "port": "out"
+        },
+        "to": {
+          "node": "C8",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L8",
+        "name": "S8",
+        "from": {
+          "node": "C8",
+          "port": "out"
+        },
+        "to": {
+          "node": "C4",
+          "port": "liquid_in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L9",
+        "name": "S9",
+        "from": {
+          "node": "C4",
+          "port": "liquid"
+        },
+        "to": {
+          "node": "C9",
+          "port": "in"
+        },
+        "params": {}
+      },
+      {
+        "id": "L10",
+        "name": "S10",
+        "from": {
+          "node": "C9",
+          "port": "out"
+        },
+        "to": {
+          "node": "C1",
+          "port": "in"
+        },
+        "params": {}
+      }
+    ]
+  },
+  "note": "Ideal compressor suction volume 300 m³/h; intermediate pressure is geometric mean of absolute evaporating and condensing pressure, an explicit assumption because the problem does not provide it. Compile and compare with Advanced_03_Cycle.json. The no-external-intercooler variant is modeled cycle-first."
+}

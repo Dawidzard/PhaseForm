@@ -15,7 +15,7 @@ function renderHeader(){
   const ok=S.states.filter(s=>s.status==='ok').length;
   $('meta').innerHTML=`<span><b>${esc(f[1])}</b></span><span>${esc(REFS[S.ref].label)}</span><span>${ok} of ${S.states.length} states solved</span><span>${S.conns.length} processes</span>`;
   $('thP').textContent=`p [${S.unit}]`;
-  document.title=(S.title?S.title+' · ':'')+'Phaseform';
+  document.title='PhaseForm – Refrigeration Cycle Simulator'+(S.title?' · '+S.title:'');
   ccRender();
 }
 const OUT=['p','T','h','s','x','v'];

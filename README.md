@@ -1,8 +1,33 @@
-# Phaseform 1.1.2
+# PhaseForm · Refrigeration Cycle Simulator
 
-See the [stabilization report](STABILIZATION.md) for the CoolProp WASM fix, results and limitations. Run `npm install` and `npm test` with Node 24 for the live and historical suites. The [R134a diagnostic project](examples/R134a_System.json) reproduces the single-stage test configuration.
+**[Open PhaseForm in your browser](https://dawidzard.github.io/PhaseForm/)** · [Example projects](examples/) · [Validation report](STABILIZATION.md)
 
-## Run
+PhaseForm lets you build a vapor-compression refrigeration system, calculate its coefficient of performance (COP) and trace the refrigerant through each component. It runs in your browser and uses CoolProp WebAssembly to calculate fluid properties.
+
+Select a state to see where it falls on both the pressure–enthalpy (log p–h) and temperature–entropy (T–s) diagrams. The example below shows a two-stage ammonia plant with a flash intercooler.
+
+[![Two-stage ammonia refrigeration cycle with 10 solved states on linked log p–h and T–s diagrams](screenshots/cycle-analysis.png)](https://dawidzard.github.io/PhaseForm/)
+
+## Try it · How does evaporating temperature affect COP?
+
+1. [Open PhaseForm](https://dawidzard.github.io/PhaseForm/) and switch to **System builder**. Save any work you want to keep before loading an example.
+2. Under **System examples**, select **OTH 02 · Single-stage + subcooler**. Click **Compile & solve** and note the COP.
+3. Return to **System builder**, select the **Evaporator** and change **Evaporating temperature** from −10 °C to −5 °C. Leave the other inputs unchanged.
+4. Click **Compile & solve** again. Compare the COP and the compression step on the log p–h diagram.
+
+In this ammonia example, the COP rises from **5.828 to 6.928**. With the condensing temperature fixed at 30 °C, the compressor works across a smaller pressure ratio. These values apply to the example's ideal compressor and specified subcooling.
+
+![System builder showing the compressor, condenser, subcooler, expansion valve and evaporator in the OTH 02 example](screenshots/system-builder.png)
+
+## Build your own system
+
+Start with **New project**, choose a refrigerant and connect the equipment ports in the direction of flow. Specify saturation temperatures or pressures, efficiencies and cooling duties as needed. The solver checks the connections and reports missing inputs before it calculates the cycle.
+
+The 12 system examples cover single-stage loops, two-stage compression, flash intercooling and parallel evaporators. You can also start from thermodynamic states in **Cycle analysis**. Save a project as JSON to reopen it later or export a PDF for a lab report.
+
+PhaseForm is designed for learning and comparing steady-state cycles. See [supported scope](#supported-scope) before using results for engineering work.
+
+## Run locally
 
 Open `index.html` with the adjacent `js/` and `css/` directories in place. The ordered classic scripts work directly from disk without a development server. Both source and standalone editions load CoolProp WASM 6.6.0 from a CDN.
 
@@ -14,7 +39,7 @@ Open `index.html` with the adjacent `js/` and `css/` directories in place. The o
 
 ## Build and test
 
-With Node 24 installed, run these commands from the project root.
+With Node 24 installed, run these commands from the project root for the live CoolProp and historical test suites.
 
 ```sh
 npm install
@@ -23,6 +48,8 @@ npm test
 ```
 
 The dependency-free build creates `dist/index.html` and `dist/phaseform_v1_1_test_runner.html`. Either can travel as one file. The build also refreshes the checked-in browser runner shell from the main HTML. Edit `tests/browser.js` to change browser checks. Run the build after changing markup or script order.
+
+See the [stabilization report](STABILIZATION.md) for the CoolProp WASM fix, results and limitations. The [R134a diagnostic project](examples/R134a_System.json) reproduces the single-stage test configuration.
 
 ## Source layout
 
@@ -40,11 +67,11 @@ The dependency-free build creates `dist/index.html` and `dist/phaseform_v1_1_tes
 
 The application and regression runner share the same scripts up to the last entry point. The UI uses shared browser bindings. The compiler, graph, expression evaluator, solver and property engine keep internal functions or mutable lifecycle state in private closures. Styles live in `css/styles.css`.
 
-Switch to System builder → System examples. You can load any of 12 configurations (six original OTH tasks and the five additional exercises, with the sixth advanced configuration being the no-external-intercooler variant of exercise 3). Loading a template sets its refrigerant, IIR reference and bar absolute. Press Compile & solve. Inspect the p–h and T–s charts, states, results and stream/equipment bindings. Save a JSON or open an existing project. Every advanced project is included in both cycle-first and system-first form in examples/advanced/.
+The examples include six original OTH tasks and five additional exercises, with a second version of exercise 3 that omits the external intercooler. Loading a template sets its refrigerant, IIR reference and pressure in absolute bar. Each [advanced example](examples/advanced/) includes both cycle-first and system-first project files.
 
-For a blank project use New, choose the refrigerant, place the equipment and connect directed ports. Specify the appropriate saturation temperatures or pressures, efficiencies and duties, then compile. The compiler recognizes topology, not template title, file name, equipment IDs or positions. It rejects unsupported or underdetermined graphs rather than producing a fictitious cycle.
+The compiler identifies the system from its connections, independently of template title, file name, equipment IDs and positions. It rejects unsupported or underdetermined graphs.
 
-## What's new
+## Advanced systems in PhaseForm 1.1.2
 
 ### Parallel evaporator family (Advanced 01, 02, 05)
 

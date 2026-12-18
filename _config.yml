@@ -1,0 +1,15 @@
+# Publish the simulator and its preview images without the archived builds or test pages.
+exclude:
+  - archive/
+  - examples/
+  - scripts/
+  - tests/
+  - validation/
+  - node_modules/
+  - dist/
+  - package.json
+  - phaseform_v1_1_test_runner.html
+  - README.md
+  - ADVANCED_VALIDATION.md
+  - FINAL_VALIDATION.md
+  - STABILIZATION.md
